@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://dsm8h381s55bu"]
+
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="1_yrcpy"]
+
+[resource]
+script = ExtResource("1_yrcpy")
+character_name = "Cyborg"
+max_health = 5
+speed = 90.0
+attack_speed = 0.9
+melee_damage = 0.9
+ranged_damage = 1.25
+metadata/_custom_type_script = "uid://dl4a60qiydx0l"

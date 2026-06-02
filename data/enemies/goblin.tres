@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://j8qcxlnpgrsw"]
+
+[ext_resource type="Script" uid="uid://gjs5k3vg71h7" path="res://scripts/resources/EnemyData.gd" id="1_4y8k2"]
+[ext_resource type="Texture2D" uid="uid://b3irqtiyhpluf" path="res://assets/sprites/enemies/Goblin.png" id="2_dk6at"]
+[ext_resource type="Resource" uid="uid://bv183xl40v4c8" path="res://data/xp_gems/gem_green.tres" id="3_k871p"]
+
+[resource]
+script = ExtResource("1_4y8k2")
+enemy_name = "Goblin"
+speed = 80.0
+texture = ExtResource("2_dk6at")
+xp_gem_data = ExtResource("3_k871p")
+metadata/_custom_type_script = "uid://gjs5k3vg71h7"

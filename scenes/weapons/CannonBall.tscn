@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://do4dyd5sb6gx7"]
+
+[ext_resource type="Texture2D" uid="uid://l3nlgap1spuw" path="res://assets/sprites/weapons/BalaCañon.png" id="1_24vj8"]
+[ext_resource type="Script" uid="uid://dyvawc23c103q" path="res://scripts/CannonBall.gd" id="1_cwssn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24vj8"]
+atlas = ExtResource("1_24vj8")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwssn"]
+atlas = ExtResource("1_24vj8")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgkvh"]
+atlas = ExtResource("1_24vj8")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_65mii"]
+atlas = ExtResource("1_24vj8")
+region = Rect2(36, 0, 12, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v31c1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_24vj8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwssn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgkvh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_65mii")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3la3o"]
+radius = 6.0
+
+[node name="CannonBall" type="Area2D" unique_id=739776564]
+scale = Vector2(2, 2)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_cwssn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=86645043]
+sprite_frames = SubResource("SpriteFrames_v31c1")
+frame = 3
+frame_progress = 0.90822756
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1817133970]
+shape = SubResource("CircleShape2D_3la3o")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=659955515]

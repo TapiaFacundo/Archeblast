@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b413hp8ma6srp"]
+
+[ext_resource type="Script" uid="uid://tfc7m6bs3yrp" path="res://scripts/World.gd" id="1_1lgw5"]
+[ext_resource type="PackedScene" uid="uid://bdjtnucpb6meq" path="res://scenes/player/Player.tscn" id="1_kqs1s"]
+[ext_resource type="Texture2D" uid="uid://c33dfv0xm6qaj" path="res://assets/Mapa.png" id="2_hlk0d"]
+[ext_resource type="Script" uid="uid://b4gmh3bf4avqh" path="res://scripts/EnemySpawner.gd" id="3_hlk0d"]
+[ext_resource type="PackedScene" uid="uid://dd02f5dq14321" path="res://scenes/enemies/BasicEnemy.tscn" id="4_0uv0p"]
+[ext_resource type="Resource" uid="uid://j8qcxlnpgrsw" path="res://data/enemies/goblin.tres" id="5_b3faq"]
+
+[node name="World" type="Node2D" unique_id=1204580115]
+script = ExtResource("1_1lgw5")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2038311273]
+visible = false
+offset_left = -600.0
+offset_top = -270.0
+offset_right = 1800.0
+offset_bottom = 1130.0
+texture = ExtResource("2_hlk0d")
+
+[node name="Player" parent="." unique_id=2132719701 instance=ExtResource("1_kqs1s")]
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1519222236]
+
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=1417862787]
+script = ExtResource("3_hlk0d")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("5_b3faq")

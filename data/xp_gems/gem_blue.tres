@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="XpGemData" format=3 uid="uid://dcopokqhiou5n"]
+
+[ext_resource type="Script" uid="uid://2norbt5i7oyv" path="res://scripts/resources/XpGemData.gd" id="1_jtn87"]
+[ext_resource type="Texture2D" uid="uid://daau8o25ai11v" path="res://assets/sprites/XpAzul.png" id="2_y3ko0"]
+
+[resource]
+script = ExtResource("1_jtn87")
+xp_value = 3
+texture = ExtResource("2_y3ko0")
+metadata/_custom_type_script = "uid://2norbt5i7oyv"

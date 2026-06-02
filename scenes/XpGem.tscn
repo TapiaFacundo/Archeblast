@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ytx0iw2yp11b"]
+
+[ext_resource type="Script" uid="uid://cjvvqtep21qv6" path="res://scenes/XpGem.gd" id="1_n4due"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n6p1p"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n4due"]
+radius = 50.0
+
+[node name="XpGem" type="Area2D" unique_id=32507743]
+collision_layer = 32
+script = ExtResource("1_n4due")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1480376872]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1224403585]
+shape = SubResource("CircleShape2D_n6p1p")
+
+[node name="AttractionArea" type="Area2D" parent="." unique_id=138519329]
+collision_layer = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttractionArea" unique_id=1619907703]
+shape = SubResource("CircleShape2D_n4due")

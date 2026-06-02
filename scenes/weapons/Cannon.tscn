@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://7rltvlxqwh0c"]
+
+[ext_resource type="Texture2D" uid="uid://bqum3v6w6i2x6" path="res://assets/sprites/weapons/Cañon.png" id="1_aqgvy"]
+[ext_resource type="Script" uid="uid://dqc8l0fpyusoj" path="res://scripts/Cannon.gd" id="1_m3ta0"]
+
+[node name="Cannon" type="Node2D" unique_id=157118476]
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_m3ta0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=270826338]
+z_index = 2
+position = Vector2(22, 0)
+texture = ExtResource("1_aqgvy")
+
+[node name="Timer" type="Timer" parent="." unique_id=22939642]
+wait_time = 4.0
+autostart = true
+
+[node name="MuzzlePoint" type="Marker2D" parent="." unique_id=102709245]
+position = Vector2(30, 0)

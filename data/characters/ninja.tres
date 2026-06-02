@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://xvk66il25vtt"]
+
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="1_brhgr"]
+
+[resource]
+script = ExtResource("1_brhgr")
+character_name = "Ninja"
+max_health = 3
+speed = 160.0
+attack_speed = 1.2
+damage = 0.9
+metadata/_custom_type_script = "uid://dl4a60qiydx0l"

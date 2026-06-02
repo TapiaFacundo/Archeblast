@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://n7eo7lhgcqnf"]
+
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="1_5owmk"]
+
+[resource]
+script = ExtResource("1_5owmk")
+character_name = "Caballero"
+max_health = 8
+metadata/_custom_type_script = "uid://dl4a60qiydx0l"
