@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://chbf4h12wuh17"]
+
+[ext_resource type="Script" uid="uid://gjs5k3vg71h7" path="res://scripts/resources/EnemyData.gd" id="1_k7ddm"]
+[ext_resource type="Texture2D" uid="uid://btjbnnt2xf75u" path="res://assets/sprites/enemies/Esqueleto.png" id="2_wrqo5"]
+[ext_resource type="Resource" uid="uid://bv183xl40v4c8" path="res://data/xp_gems/gem_green.tres" id="3_6e0iy"]
+
+[resource]
+script = ExtResource("1_k7ddm")
+enemy_name = "Esqueleto"
+speed = 80.0
+texture = ExtResource("2_wrqo5")
+xp_gem_data = ExtResource("3_6e0iy")
+metadata/_custom_type_script = "uid://gjs5k3vg71h7"

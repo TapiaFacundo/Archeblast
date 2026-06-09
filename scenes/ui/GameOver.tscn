@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://yg56jvgkswdr"]
+
+[ext_resource type="Script" uid="uid://0gbbun6uxs4c" path="res://scripts/GameOver.gd" id="1_kp3qx"]
+
+[node name="GameOver" type="CanvasLayer" unique_id=1214802212]
+process_mode = 3
+script = ExtResource("1_kp3qx")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1526680874]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -83.0
+offset_top = -58.5
+offset_right = 83.0
+offset_bottom = 58.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1923987608]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverLabel" type="Label" parent="VBoxContainer" unique_id=238639596]
+layout_mode = 2
+text = "PERDISTE"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="VBoxContainer" unique_id=2146590942]
+layout_mode = 2
+text = "REINICIAR"
+
+[node name="MenuButton" type="Button" parent="VBoxContainer" unique_id=698632638]
+layout_mode = 2
+text = "Volver al menu"

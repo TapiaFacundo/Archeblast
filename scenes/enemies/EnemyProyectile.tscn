@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://crxrg1jla8y17"]
+
+[ext_resource type="Texture2D" uid="uid://1ryvv2oa24fb" path="res://assets/sprites/enemies/BalaEnemigo.png" id="1_j8x5b"]
+[ext_resource type="Script" uid="uid://bsistiqf27eq8" path="res://scripts/EnemyProyectile.gd" id="1_rpkpo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rpkpo"]
+radius = 9.0
+
+[node name="EnemyProyectile" type="Area2D" unique_id=1730852707]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_rpkpo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=139671033]
+texture = ExtResource("1_j8x5b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1809111529]
+shape = SubResource("CircleShape2D_rpkpo")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=385696713]
+position = Vector2(-2, 2)
+rect = Rect2(-10, -14, 24, 24)

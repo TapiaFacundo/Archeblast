@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dloep7fbsoc2o"]
+
+[ext_resource type="Script" uid="uid://cbt0hrjb72e0u" path="res://scripts/CharacterSelect.gd" id="1_of04n"]
+
+[node name="CharacterSelect" type="Control" unique_id=1221443926]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_of04n")
+
+[node name="Background" type="ColorRect" parent="." unique_id=634588915]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -270.0
+offset_right = 480.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TitleLabel" type="Label" parent="." unique_id=106450696]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -93.0
+offset_top = -89.0
+offset_right = 93.0
+offset_bottom = -66.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SELECCION PERSONAJES"
+
+[node name="CharacterContainer" type="HBoxContainer" parent="." unique_id=708914976]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2

@@ -3,9 +3,12 @@ extends Node
 
 signal health_changed(current_health: int)
 signal died
+signal damaged
 
 var max_health: int
 var current_health: int
+var is_invincible: bool = false
+var invincibility_time: float = 1.0
 
 func setup(p_max_health: int) -> void:
 	max_health = p_max_health
@@ -14,12 +17,22 @@ func setup(p_max_health: int) -> void:
 func take_damage(amount: int) -> void:
 	if current_health <= 0:
 		return
+	if is_invincible:
+		return
 	
 	current_health -= amount
 	health_changed.emit(current_health)
+	damaged.emit()
 	
 	if current_health <= 0:
 		died.emit()
+	else:
+		start_invincibility()
+
+func start_invincibility() -> void:
+	is_invincible = true
+	await get_tree().create_timer(invincibility_time).timeout
+	is_invincible = false
 
 func heal(amount: int) -> void:
 	current_health = min(current_health + amount, max_health)

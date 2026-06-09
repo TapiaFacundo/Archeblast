@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c33dfv0xm6qaj"
-path="res://.godot/imported/Mapa.png-949fc980dbe67cfe44ecbc0bc9ac2d0e.ctex"
+uid="uid://cmpper2olu8ot"
+path="res://.godot/imported/Katana.png-6a9e0b44a500fde8d4ebe4e2ec315aba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Mapa.png"
-dest_files=["res://.godot/imported/Mapa.png-949fc980dbe67cfe44ecbc0bc9ac2d0e.ctex"]
+source_file="res://assets/sprites/weapons/Katana.png"
+dest_files=["res://.godot/imported/Katana.png-6a9e0b44a500fde8d4ebe4e2ec315aba.ctex"]
 
 [params]
 

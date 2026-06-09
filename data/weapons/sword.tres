@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://fjc7j2rtkq23"]
+
+[ext_resource type="PackedScene" uid="uid://c2q8s5ter0yxi" path="res://scenes/weapons/Sword.tscn" id="1_ff0qn"]
+[ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="1_i8ry7"]
+
+[resource]
+script = ExtResource("1_i8ry7")
+weapon_name = "Espada"
+description = "\"Yo tengo el poder\""
+scene = ExtResource("1_ff0qn")
+upgrade_descriptions = Array[String](["+ velocidad ataque", "+45 daño", "+ tamaño arma", "EVOLUCIÓN", "+1 giro", "+70 daño\\n+ velocidad ataque", "+ tamaño arma\\n+1 giro"])
+metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

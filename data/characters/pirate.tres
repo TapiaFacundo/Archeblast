@@ -1,10 +1,15 @@
 [gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://bew5g6g38qpno"]
 
+[ext_resource type="Resource" uid="uid://c6gqghdqldrfx" path="res://data/weapons/cannon.tres" id="1_knjvn"]
 [ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="1_mfsdh"]
+[ext_resource type="SpriteFrames" uid="uid://xfv3gggjkfpl" path="res://data/characters/pirate_frames.tres" id="3_wu4jh"]
 
 [resource]
 script = ExtResource("1_mfsdh")
 character_name = "Pirata"
+speed = 110.0
 attack_speed = 0.8
 damage = 1.4
+initial_weapon = ExtResource("1_knjvn")
+sprite_frames = ExtResource("3_wu4jh")
 metadata/_custom_type_script = "uid://dl4a60qiydx0l"

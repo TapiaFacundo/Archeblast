@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bbjcc4qmnd4yc"
+path="res://.godot/imported/Bomba de humo.mp3-7d3d606fb631fb2d65c2178ff5875d63.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Bomba de humo.mp3"
+dest_files=["res://.godot/imported/Bomba de humo.mp3-7d3d606fb631fb2d65c2178ff5875d63.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

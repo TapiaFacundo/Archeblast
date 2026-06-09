@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://duw71yg0g083k"]
+
+[ext_resource type="Script" uid="uid://vutenlx3mtjw" path="res://scripts/SlashEffect.gd" id="1_komgm"]
+
+[node name="SlashEffect" type="Sprite2D" unique_id=440944116]
+script = ExtResource("1_komgm")

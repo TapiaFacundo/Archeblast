@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AllCharacters" format=3 uid="uid://dlsigummfc78m"]
+
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="1_vf45o"]
+[ext_resource type="Script" uid="uid://dmyua3yutseuf" path="res://scripts/resources/AllCharacters.gd" id="2_3cll6"]
+[ext_resource type="Resource" uid="uid://bew5g6g38qpno" path="res://data/characters/pirate.tres" id="2_kpj7x"]
+[ext_resource type="Resource" uid="uid://dsm8h381s55bu" path="res://data/characters/cyborg.tres" id="3_qgb6h"]
+[ext_resource type="Resource" uid="uid://xvk66il25vtt" path="res://data/characters/ninja.tres" id="4_21xop"]
+[ext_resource type="Resource" uid="uid://n7eo7lhgcqnf" path="res://data/characters/knight.tres" id="5_h1fol"]
+[ext_resource type="Resource" uid="uid://bp2imqj8tk2aq" path="res://data/characters/caveman.tres" id="6_o3bg2"]
+
+[resource]
+script = ExtResource("2_3cll6")
+characters = Array[ExtResource("1_vf45o")]([ExtResource("2_kpj7x"), ExtResource("3_qgb6h"), ExtResource("4_21xop"), ExtResource("5_h1fol"), ExtResource("6_o3bg2")])
+metadata/_custom_type_script = "uid://dmyua3yutseuf"

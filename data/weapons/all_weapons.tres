@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AllWeapons" format=3 uid="uid://b4lggdnmbelix"]
+
+[ext_resource type="Script" uid="uid://d1qt0855vir83" path="res://scripts/resources/AllWeapons.gd" id="1_3ji1v"]
+[ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="2_ll7mo"]
+[ext_resource type="Resource" uid="uid://c6gqghdqldrfx" path="res://data/weapons/cannon.tres" id="3_ll7mo"]
+[ext_resource type="Resource" uid="uid://fjc7j2rtkq23" path="res://data/weapons/sword.tres" id="4_23pn5"]
+[ext_resource type="Resource" uid="uid://ixu60shisb1h" path="res://data/weapons/laser.tres" id="5_ywgrl"]
+[ext_resource type="Resource" uid="uid://c58x7ynvgsra0" path="res://data/weapons/club.tres" id="6_bl316"]
+[ext_resource type="Resource" uid="uid://bbgsjfhw1u7ir" path="res://data/weapons/katana.tres" id="7_abfd0"]
+
+[resource]
+script = ExtResource("1_3ji1v")
+weapons = Array[ExtResource("2_ll7mo")]([ExtResource("3_ll7mo"), ExtResource("4_23pn5"), ExtResource("5_ywgrl"), ExtResource("6_bl316"), ExtResource("7_abfd0")])
+metadata/_custom_type_script = "uid://d1qt0855vir83"

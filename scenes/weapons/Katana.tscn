@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bcqsh620bn3kj"]
+
+[ext_resource type="Texture2D" uid="uid://cmpper2olu8ot" path="res://assets/sprites/weapons/Katana.png" id="1_fknvi"]
+[ext_resource type="Script" uid="uid://r78bywjmr8ym" path="res://scripts/Katana.gd" id="1_pye82"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pye82"]
+atlas = ExtResource("1_fknvi")
+region = Rect2(0, 0, 100, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vonx"]
+atlas = ExtResource("1_fknvi")
+region = Rect2(100, 0, 100, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5bblv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pye82")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vonx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vonx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pye82")
+}],
+"loop": false,
+"name": &"draw",
+"speed": 12.0
+}]
+
+[node name="Katana" type="Node2D" unique_id=1969670533]
+script = ExtResource("1_pye82")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2026652977]
+position = Vector2(0, 15)
+rotation = -0.6981317
+sprite_frames = SubResource("SpriteFrames_5bblv")
+animation = &"draw"
+
+[node name="Timer" type="Timer" parent="." unique_id=470641818]
+wait_time = 4.0
+autostart = true

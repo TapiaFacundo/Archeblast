@@ -6,3 +6,6 @@ extends Resource
 @export var speed: float = 100.0
 @export var texture: Texture2D
 @export var xp_gem_data: XpGemData
+@export var animation_speed: float = 1.0
+@export var shoot_texture: Texture2D
+@export var knockback_resistance: float = 0.0

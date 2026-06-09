@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dg0fqgaxfdedy"]
+
+[ext_resource type="Texture2D" uid="uid://bp7prsqbunwx8" path="res://assets/sprites/weapons/ArmaLaser.png" id="1_nnj0j"]
+[ext_resource type="Script" uid="uid://hko841ck8auy" path="res://scripts/Laser.gd" id="1_xlkl5"]
+[ext_resource type="Script" uid="uid://ba7eruh1b07ma" path="res://scripts/ChargeEffect.gd" id="2_xlkl5"]
+
+[node name="Laser" type="Node2D" unique_id=2007194732]
+script = ExtResource("1_xlkl5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=565258142]
+position = Vector2(27, 0)
+texture = ExtResource("1_nnj0j")
+
+[node name="Timer" type="Timer" parent="." unique_id=11542225]
+wait_time = 0.8
+autostart = true
+
+[node name="MuzzlePoint" type="Marker2D" parent="." unique_id=123425974]
+position = Vector2(45, -4)
+
+[node name="ChargeEffect" type="Node2D" parent="MuzzlePoint" unique_id=1747348446]
+script = ExtResource("2_xlkl5")

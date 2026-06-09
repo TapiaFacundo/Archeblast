@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c456xp3qoclqm"]
+
+[ext_resource type="Script" uid="uid://b8ygadxanvdps" path="res://scripts/WeaponCard.gd" id="1_jeltf"]
+
+[node name="WeaponCard" type="PanelContainer" unique_id=642608657]
+custom_minimum_size = Vector2(200, 250)
+script = ExtResource("1_jeltf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=756080869]
+layout_mode = 2
+
+[node name="WeaponName" type="Label" parent="VBoxContainer" unique_id=1020466738]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WeaponDescription" type="Label" parent="VBoxContainer" unique_id=608056396]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="WeaponLevel" type="Label" parent="VBoxContainer" unique_id=2040691154]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -11,19 +11,29 @@ config_version=5
 [application]
 
 config/name="Archeblast"
-run/main_scene="uid://b413hp8ma6srp"
+run/main_scene="uid://cbcp7igt2m0jj"
 config/features=PackedStringArray("4.6", "Mobile")
+
+[autoload]
+
+GameManager="*uid://cnnejh8t2u34q"
+AudioManager="*uid://14syijl3dys6"
 
 [display]
 
-window/size/viewport_width=1200
+window/size/viewport_width=960
 window/size/viewport_height=540
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [global_group]
 
 enemies=""
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
 
 [layer_names]
 
@@ -43,3 +53,4 @@ enemies=""
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true

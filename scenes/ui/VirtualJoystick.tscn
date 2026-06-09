@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bkyeluw0p51jj"]
+
+[ext_resource type="Script" uid="uid://x4af37okhd7r" path="res://scripts/JoystickBase.gd" id="1_1m7mg"]
+[ext_resource type="Script" uid="uid://dfi7o6bhmsyq5" path="res://scripts/VirtualJoystick.gd" id="1_r3sd0"]
+[ext_resource type="Script" uid="uid://od0wo7r1mma0" path="res://scripts/JoystickStick.gd" id="2_vkx60"]
+
+[node name="VirtualJoystick" type="CanvasLayer" unique_id=1431738447]
+script = ExtResource("1_r3sd0")
+
+[node name="Base" type="Node2D" parent="." unique_id=1243178096]
+script = ExtResource("1_1m7mg")
+
+[node name="Stick" type="Node2D" parent="." unique_id=1504182651]
+script = ExtResource("2_vkx60")

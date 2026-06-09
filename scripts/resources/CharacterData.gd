@@ -8,3 +8,5 @@ extends Resource
 @export var damage: float = 1.0
 @export var melee_damage: float = 1.0
 @export var ranged_damage: float = 1.0
+@export var initial_weapon: WeaponData
+@export var sprite_frames: SpriteFrames

@@ -1,12 +1,15 @@
 [gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://bp2imqj8tk2aq"]
 
 [ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="1_a2g3m"]
+[ext_resource type="Resource" uid="uid://c58x7ynvgsra0" path="res://data/weapons/club.tres" id="1_l5r7q"]
+[ext_resource type="SpriteFrames" uid="uid://cer82vrgn2gwk" path="res://data/characters/caveman_frames.tres" id="3_ih56d"]
 
 [resource]
 script = ExtResource("1_a2g3m")
 character_name = "Cavernicola"
 max_health = 5
-speed = 90.0
 melee_damage = 1.25
 ranged_damage = 0.9
+initial_weapon = ExtResource("1_l5r7q")
+sprite_frames = ExtResource("3_ih56d")
 metadata/_custom_type_script = "uid://dl4a60qiydx0l"

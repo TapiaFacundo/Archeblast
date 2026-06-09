@@ -16,14 +16,15 @@ var speed: float
 var player: Node2D
 var is_dying: bool = false
 
-func setup(data: EnemyData, p_player: Node2D) -> void:
+func setup(data: EnemyData, p_player: Node2D, health_mult: float = 1.0) -> void:
 	enemy_data = data
-	max_health = data.max_health
-	current_health = data.max_health
+	max_health = data.max_health * health_mult
+	current_health = max_health
 	speed = data.speed
 	sprite.texture = data.texture
 	player = p_player
 	animation_player.play("walk")
+	animation_player.speed_scale = data.animation_speed
 	damage_area.area_entered.connect(_on_damage_area_area_entered)
 	add_to_group("enemies")
 
@@ -55,6 +56,7 @@ func take_damage(amount: float) -> void:
 
 func die() -> void:
 	is_dying = true
+	remove_from_group("enemies")
 	spawn_xp_gem()
 	death_particles.emitting = true
 	sprite.visible = false
@@ -76,7 +78,7 @@ func _on_damage_area_area_entered(area: Area2D) -> void:
 		apply_nearby_knockback()
 
 func apply_knockback(force: Vector2) -> void:
-	knockback_velocity = force
+	knockback_velocity = force * (1.0 - enemy_data.knockback_resistance)
 
 func apply_nearby_knockback() -> void:
 	var knockback_radius = 100.0

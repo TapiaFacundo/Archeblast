@@ -1,55 +1,10 @@
 [gd_scene format=3 uid="uid://bdjtnucpb6meq"]
 
-[ext_resource type="Texture2D" uid="uid://dsdmpuuctmt3u" path="res://assets/sprites/player/Pirata.png" id="1_8afob"]
 [ext_resource type="Script" uid="uid://p8pulbf1jf2x" path="res://scripts/Player.gd" id="1_dovo2"]
 [ext_resource type="Resource" uid="uid://bew5g6g38qpno" path="res://data/characters/pirate.tres" id="2_gmlin"]
 [ext_resource type="Script" uid="uid://clvrxhg1ind51" path="res://scripts/LevelComponent.gd" id="3_c3xxp"]
 [ext_resource type="Script" uid="uid://o4mv2iergwt" path="res://scripts/HealthComponent.gd" id="4_lvxji"]
 [ext_resource type="Script" uid="uid://dwnsn37qg8wrt" path="res://scripts/WeaponManager.gd" id="5_tpg5x"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dovo2"]
-atlas = ExtResource("1_8afob")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gmlin"]
-atlas = ExtResource("1_8afob")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lvxji"]
-atlas = ExtResource("1_8afob")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p47bc"]
-atlas = ExtResource("1_8afob")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_75vfm"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dovo2")
-}],
-"loop": true,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dovo2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gmlin")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lvxji")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_p47bc")
-}],
-"loop": true,
-"name": &"walk",
-"speed": 5.0
-}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_524rm"]
 
@@ -58,7 +13,6 @@ radius = 5.0
 height = 20.0
 
 [node name="Player" type="CharacterBody2D" unique_id=2132719701]
-collision_mask = 0
 script = ExtResource("1_dovo2")
 character_data = ExtResource("2_gmlin")
 
@@ -69,11 +23,12 @@ script = ExtResource("3_c3xxp")
 script = ExtResource("4_lvxji")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1045697449]
-sprite_frames = SubResource("SpriteFrames_75vfm")
-animation = &"walk"
-frame_progress = 0.5062401
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=365885100]
+limit_left = 0
+limit_top = 0
+limit_right = 2400
+limit_bottom = 1200
 position_smoothing_enabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1128731216]

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://u570tisykc0h"]
+
+[ext_resource type="Script" uid="uid://gjs5k3vg71h7" path="res://scripts/resources/EnemyData.gd" id="1_cjv7g"]
+[ext_resource type="Texture2D" uid="uid://com3cggg8eb3g" path="res://assets/sprites/enemies/BrujoAtaca.png" id="2_6ua7w"]
+[ext_resource type="Texture2D" uid="uid://dv270lkgmbkpr" path="res://assets/sprites/enemies/Brujo.png" id="2_wu6xe"]
+[ext_resource type="Resource" uid="uid://b3ji2oyhhfgkx" path="res://data/xp_gems/gem_red.tres" id="4_6ua7w"]
+
+[resource]
+script = ExtResource("1_cjv7g")
+enemy_name = "Brujo"
+max_health = 80.0
+speed = 60.0
+texture = ExtResource("2_wu6xe")
+xp_gem_data = ExtResource("4_6ua7w")
+shoot_texture = ExtResource("2_6ua7w")
+metadata/_custom_type_script = "uid://gjs5k3vg71h7"

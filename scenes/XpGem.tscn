@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ytx0iw2yp11b"]
 
-[ext_resource type="Script" uid="uid://cjvvqtep21qv6" path="res://scenes/XpGem.gd" id="1_n4due"]
+[ext_resource type="Script" uid="uid://cjvvqtep21qv6" path="res://scripts/XpGem.gd" id="1_n4due"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n6p1p"]
 radius = 5.0

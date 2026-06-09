@@ -3,6 +3,8 @@ extends Area2D
 
 @onready var attraction_area = $AttractionArea 
 
+const PICKUP_SOUND = preload("res://assets/audio/sfx/XP.mp3")
+
 var xp_value: int = 1
 var attraction_radius: float = 100.0
 var player: Node2D = null
@@ -38,4 +40,5 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		if body.has_node("LevelComponent"):
 			body.get_node("LevelComponent").add_xp(xp_value)
+		AudioManager.play_sfx(PICKUP_SOUND, -15.0)
 		queue_free()

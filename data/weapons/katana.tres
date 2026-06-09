@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://bbgsjfhw1u7ir"]
+
+[ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="1_lrbtv"]
+[ext_resource type="PackedScene" uid="uid://bcqsh620bn3kj" path="res://scenes/weapons/Katana.tscn" id="1_ru66y"]
+
+[resource]
+script = ExtResource("1_lrbtv")
+weapon_name = "Katana"
+description = "Te corta antes de que te des cuenta"
+scene = ExtResource("1_ru66y")
+upgrade_descriptions = Array[String](["+ velocidad ataque", "+1 objetivo", "+60 daño", "EVOLUCIÓN", "+2 cortes ", "+ velocidad ataque", "+3 objetivo"])
+metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

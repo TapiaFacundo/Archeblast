@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c2q8s5ter0yxi"]
+
+[ext_resource type="Script" uid="uid://blvv0tneogtre" path="res://scripts/Sword.gd" id="1_feku7"]
+[ext_resource type="Texture2D" uid="uid://du3y4p4h44htc" path="res://assets/sprites/weapons/Espada.png" id="2_x6a7j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o66wt"]
+size = Vector2(16, 81)
+
+[node name="Sword" type="Node2D" unique_id=74396385]
+script = ExtResource("1_feku7")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=1970246524]
+
+[node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=47725486]
+position = Vector2(0, -67)
+texture = ExtResource("2_x6a7j")
+
+[node name="HitArea" type="Area2D" parent="Pivot" unique_id=1098727533]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HitArea" unique_id=842666059]
+position = Vector2(0, -67.5)
+shape = SubResource("RectangleShape2D_o66wt")
+
+[node name="Timer" type="Timer" parent="." unique_id=695783294]
+wait_time = 1.2
+autostart = true

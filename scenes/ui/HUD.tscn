@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://caamdd26bvy3e"]
+
+[ext_resource type="Script" uid="uid://87nwxgmvgrka" path="res://scripts/HUD.gd" id="1_kw0id"]
+[ext_resource type="Texture2D" uid="uid://bxkibtn56dr54" path="res://assets/sprites/Corazon.png" id="2_6ll6g"]
+[ext_resource type="Texture2D" uid="uid://3s2t703ply0k" path="res://assets/sprites/CorazonVacio.png" id="3_ig75s"]
+
+[node name="HUD" type="CanvasLayer" unique_id=2005467770]
+script = ExtResource("1_kw0id")
+full_heart_texture = ExtResource("2_6ll6g")
+empty_heart_texture = ExtResource("3_ig75s")
+
+[node name="XpBar" type="ProgressBar" parent="." unique_id=1869344633]
+process_mode = 3
+anchors_preset = -1
+anchor_right = 1.0
+offset_bottom = 30.0
+max_value = 50.0
+
+[node name="HeartContainer" type="GridContainer" parent="." unique_id=1107282386]
+anchors_preset = -1
+anchor_right = 0.25
+anchor_bottom = 0.1
+offset_left = 5.0
+offset_top = 35.0
+columns = 4
+
+[node name="TimeLabel" type="Label" parent="." unique_id=1133547736]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 33.0
+offset_right = 20.0
+offset_bottom = 56.0
+grow_horizontal = 2
