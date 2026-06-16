@@ -3,24 +3,37 @@ extends Node2D
 
 const CANNON_BALL_SCENE = preload("res://scenes/weapons/CannonBall.tscn")
 
-@onready var sprite = $Sprite2D
 @onready var timer = $Timer
-@onready var muzzle_point = $MuzzlePoint
-@onready var muzzle_particles = $MuzzlePoint/MuzzleParticles
+@onready var cannon_pivot = $CannonPivot
+@onready var cannons = [
+	$CannonPivot/Cannon0,
+	$CannonPivot/Cannon1,
+	$CannonPivot/Cannon2,
+	$CannonPivot/Cannon3
+]
 
 const SHOOT_SOUND = preload("res://assets/audio/sfx/Cañon.mp3")
 
 var weapon_data: WeaponData = null
 var current_level: int = 1
 var player: Node2D = null
-var damage: float = 50.0
+var damage: float = 75.0
 var knockback_force: float = 460.0
 var ball_size: float = 1.7
+var ready_to_attack: bool = false
+var active_cannons: int = 1
 
 func setup(p_player: Node2D) -> void:
 	player = p_player
 	timer.timeout.connect(_on_timer_timeout)
-	sprite.visible = false
+	update_cannon_visibility()
+
+func _process(delta: float) -> void:
+	if ready_to_attack:
+		var target = get_random_enemy()
+		if target != null:
+			ready_to_attack = false
+			attack(target)
 
 func get_random_enemy() -> Node2D:
 	var enemies = get_tree().get_nodes_in_group("enemies")
@@ -43,39 +56,55 @@ func get_random_enemy() -> Node2D:
 	return visible_enemies[randi() % visible_enemies.size()]
 
 func _on_timer_timeout() -> void:
-	var target = get_random_enemy()
-	if target == null:
-		return
+	ready_to_attack = true
+
+func attack(target: Node2D) -> void:
+	cannon_pivot.look_at(target.global_position)
 	
-	look_at(target.global_position)
-	sprite.visible = true
+	for i in active_cannons:
+		var cannon = cannons[i]
+		fire_from_cannon(cannon)
 	
-	var direction = (target.global_position - global_position).normalized()
-	fire(direction)
 	AudioManager.play_sfx(SHOOT_SOUND, -12.0)
-	muzzle_particles.emitting = true
 	player.camera_shake(8.0, 0.2)
 	
+	timer.start()
+	
+	show_cannons(true)
 	await get_tree().create_timer(0.4).timeout
-	sprite.visible = false
+	show_cannons(false)
 
-func fire(direction: Vector2) -> void:
+func fire_from_cannon(cannon: Node2D) -> void:
+	var muzzle = cannon.get_node("MuzzlePoint")
+	var muzzle_particles = muzzle.get_node("MuzzleParticles")
+	var direction = (muzzle.global_position - cannon.global_position).normalized()
+	
 	var ball = CANNON_BALL_SCENE.instantiate()
 	ball.setup(direction, damage, knockback_force, ball_size)
 	get_tree().current_scene.add_child(ball)
-	ball.global_position = muzzle_point.global_position
+	ball.global_position = muzzle.global_position
+	muzzle_particles.emitting = true
+
+func show_cannons(value: bool) -> void:
+	for i in active_cannons:
+		cannons[i].get_node("Sprite2D").visible = value
+
+func update_cannon_visibility() -> void:
+	for i in cannons.size():
+		cannons[i].visible = i < active_cannons
 
 func upgrade() -> void:
 	current_level += 1
 	match current_level:
 		2:
-			timer.wait_time = max(timer.wait_time - 0.1, 0.3)
+			timer.wait_time = max(timer.wait_time - 0.2, 0.3)
 		3:
-			damage += 50
+			damage += 75
 		4:
 			ball_size += 0.2
 		5:
-			pass
+			active_cannons = 2
+			update_cannon_visibility()
 		6:
 			knockback_force += 800.0
 			ball_size += 0.4
@@ -83,3 +112,5 @@ func upgrade() -> void:
 			timer.wait_time = max(timer.wait_time - 0.4, 0.3)
 		8:
 			damage += 100.0
+			active_cannons = 4
+			update_cannon_visibility()

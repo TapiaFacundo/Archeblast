@@ -18,6 +18,8 @@ config/features=PackedStringArray("4.6", "Mobile")
 
 GameManager="*uid://cnnejh8t2u34q"
 AudioManager="*uid://14syijl3dys6"
+ParticleManager="*uid://brnatn1mbnhfs"
+GemManager="*uid://2gqkae8jvxw4"
 
 [display]
 
@@ -30,6 +32,10 @@ window/stretch/aspect="expand"
 [global_group]
 
 enemies=""
+
+[gui]
+
+theme/custom_font="uid://bmn78cs3nbrw8"
 
 [input_devices]
 

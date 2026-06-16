@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://cpa62a614e7k0"]
+
+[ext_resource type="Script" uid="uid://gjs5k3vg71h7" path="res://scripts/resources/EnemyData.gd" id="1_o78y6"]
+[ext_resource type="Texture2D" uid="uid://bcxolihif4xo7" path="res://assets/sprites/enemies/EsqueletoMedieval.png" id="2_tqogx"]
+[ext_resource type="Resource" uid="uid://bv183xl40v4c8" path="res://data/xp_gems/gem_yellow.tres" id="3_k4k0h"]
+
+[resource]
+script = ExtResource("1_o78y6")
+enemy_name = "Esqueleto Medieval"
+max_health = 50.0
+speed = 80.0
+texture = ExtResource("2_tqogx")
+xp_gem_data = ExtResource("3_k4k0h")
+damage_radius = 7.0
+damage_height = 28.0
+metadata/_custom_type_script = "uid://gjs5k3vg71h7"

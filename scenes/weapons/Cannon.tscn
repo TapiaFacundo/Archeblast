@@ -3,8 +3,38 @@
 [ext_resource type="Texture2D" uid="uid://bqum3v6w6i2x6" path="res://assets/sprites/weapons/Cañon.png" id="1_aqgvy"]
 [ext_resource type="Script" uid="uid://dqc8l0fpyusoj" path="res://scripts/Cannon.gd" id="1_m3ta0"]
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cej74"]
+particle_flag_disable_z = true
+spread = 100.0
+initial_velocity_min = 80.0
+initial_velocity_max = 150.0
+gravity = Vector3(0, 0, 0)
+scale_max = 2.0
+color = Color(1, 0.7254902, 0, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_58v3i"]
+particle_flag_disable_z = true
+direction = Vector3(-1, 0, 0)
+spread = 100.0
+initial_velocity_min = 80.0
+initial_velocity_max = 150.0
+gravity = Vector3(0, 0, 0)
+scale_max = 2.0
+color = Color(1, 0.7254902, 0, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e38yl"]
+particle_flag_disable_z = true
+direction = Vector3(0, 1, 0)
+spread = 100.0
+initial_velocity_min = 80.0
+initial_velocity_max = 150.0
+gravity = Vector3(0, 0, 0)
+scale_max = 2.0
+color = Color(1, 0.7254902, 0, 1)
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m3ta0"]
 particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
 spread = 100.0
 initial_velocity_min = 80.0
 initial_velocity_max = 150.0
@@ -16,21 +46,88 @@ color = Color(1, 0.7254902, 0, 1)
 scale = Vector2(1.5, 1.5)
 script = ExtResource("1_m3ta0")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=270826338]
-visible = false
-z_index = 2
-position = Vector2(22, 0)
-texture = ExtResource("1_aqgvy")
-
 [node name="Timer" type="Timer" parent="." unique_id=22939642]
 wait_time = 2.6999999999999997
 autostart = true
 
-[node name="MuzzlePoint" type="Marker2D" parent="." unique_id=102709245]
-position = Vector2(30, 0)
+[node name="CannonPivot" type="Node2D" parent="." unique_id=1095339666]
 
-[node name="MuzzleParticles" type="GPUParticles2D" parent="MuzzlePoint" unique_id=1115813637]
-position = Vector2(2.6666667, 0)
+[node name="Cannon0" type="Node2D" parent="CannonPivot" unique_id=1917248515]
+position = Vector2(25, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="CannonPivot/Cannon0" unique_id=270826338]
+visible = false
+z_index = 2
+texture = ExtResource("1_aqgvy")
+
+[node name="MuzzlePoint" type="Marker2D" parent="CannonPivot/Cannon0" unique_id=102709245]
+position = Vector2(10, 0)
+
+[node name="MuzzleParticles" type="GPUParticles2D" parent="CannonPivot/Cannon0/MuzzlePoint" unique_id=1115813637]
+position = Vector2(2.6, 0)
+emitting = false
+amount = 28
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_cej74")
+
+[node name="Cannon1" type="Node2D" parent="CannonPivot" unique_id=2137273238]
+position = Vector2(-25, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="CannonPivot/Cannon1" unique_id=221873848]
+visible = false
+z_index = 2
+rotation = 3.1415927
+texture = ExtResource("1_aqgvy")
+
+[node name="MuzzlePoint" type="Marker2D" parent="CannonPivot/Cannon1" unique_id=710752463]
+position = Vector2(-10, 0)
+
+[node name="MuzzleParticles" type="GPUParticles2D" parent="CannonPivot/Cannon1/MuzzlePoint" unique_id=324948988]
+position = Vector2(-2.6, 0)
+emitting = false
+amount = 28
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_58v3i")
+
+[node name="Cannon2" type="Node2D" parent="CannonPivot" unique_id=802430807]
+position = Vector2(0, 25)
+
+[node name="Sprite2D" type="Sprite2D" parent="CannonPivot/Cannon2" unique_id=880014698]
+visible = false
+z_index = 2
+rotation = 1.5707964
+texture = ExtResource("1_aqgvy")
+
+[node name="MuzzlePoint" type="Marker2D" parent="CannonPivot/Cannon2" unique_id=39532904]
+position = Vector2(0, 10)
+
+[node name="MuzzleParticles" type="GPUParticles2D" parent="CannonPivot/Cannon2/MuzzlePoint" unique_id=16635379]
+position = Vector2(0, 2.6)
+emitting = false
+amount = 28
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_e38yl")
+
+[node name="Cannon3" type="Node2D" parent="CannonPivot" unique_id=1031087121]
+position = Vector2(0, -25)
+
+[node name="Sprite2D" type="Sprite2D" parent="CannonPivot/Cannon3" unique_id=1931875351]
+visible = false
+z_index = 2
+rotation = 4.712389
+texture = ExtResource("1_aqgvy")
+
+[node name="MuzzlePoint" type="Marker2D" parent="CannonPivot/Cannon3" unique_id=669155209]
+position = Vector2(0, -10)
+
+[node name="MuzzleParticles" type="GPUParticles2D" parent="CannonPivot/Cannon3/MuzzlePoint" unique_id=641908654]
+position = Vector2(0, -2.6)
 emitting = false
 amount = 28
 lifetime = 0.3

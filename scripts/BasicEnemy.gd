@@ -2,11 +2,14 @@ class_name BasicEnemy
 extends CharacterBody2D
 
 const XP_GEM_SCENE = preload("res://scenes/XpGem.tscn")
+const DEATH_PARTICLES_SCENE = preload("res://scenes/effects/DeathParticles.tscn")
+const HIT_PARTICLES_SCENE = preload("res://scenes/effects/HitParticles.tscn")
+const STUN_EFFECT_SCENE = preload("res://scenes/effects/StunEffect.tscn")
+var stun_effect_instance: Node = null
 
 @onready var sprite = $Sprite2D
 @onready var animation_player = $AnimationPlayer
 @onready var damage_area = $DamageArea
-@onready var death_particles = $DeathParticles
 
 @export var enemy_data: EnemyData
 
@@ -15,6 +18,9 @@ var current_health: float
 var speed: float
 var player: Node2D
 var is_dying: bool = false
+var knockback_velocity: Vector2 = Vector2.ZERO
+var is_stunned: bool = false
+var stun_movement: Vector2 = Vector2.ZERO
 
 func setup(data: EnemyData, p_player: Node2D, health_mult: float = 1.0) -> void:
 	enemy_data = data
@@ -27,8 +33,11 @@ func setup(data: EnemyData, p_player: Node2D, health_mult: float = 1.0) -> void:
 	animation_player.speed_scale = data.animation_speed
 	damage_area.area_entered.connect(_on_damage_area_area_entered)
 	add_to_group("enemies")
-
-var knockback_velocity: Vector2 = Vector2.ZERO
+	var damage_shape = damage_area.get_node("CollisionShape2D")
+	var capsule = CapsuleShape2D.new()
+	capsule.radius = data.damage_radius
+	capsule.height = data.damage_height
+	damage_shape.shape = capsule
 
 func _physics_process(delta: float) -> void:
 	if player == null:
@@ -39,11 +48,17 @@ func _physics_process(delta: float) -> void:
 		knockback_velocity = knockback_velocity.lerp(Vector2.ZERO, 0.2)
 		if knockback_velocity.length() < 5.0:
 			knockback_velocity = Vector2.ZERO
-	else:
-		var direction = (player.global_position - global_position).normalized()
-		velocity = direction * speed
-		sprite.flip_h = direction.x < 0
+		move_and_slide()
+		return
 	
+	if is_stunned:
+		velocity = stun_movement
+		move_and_slide()
+		return
+	
+	var direction = (player.global_position - global_position).normalized()
+	velocity = direction * speed
+	sprite.flip_h = direction.x < 0
 	move_and_slide()
 
 func take_damage(amount: float) -> void:
@@ -51,26 +66,22 @@ func take_damage(amount: float) -> void:
 		return
 	current_health -= amount
 	flash_damage()
+	ParticleManager.spawn(HIT_PARTICLES_SCENE, global_position)
 	if current_health <= 0:
 		die()
 
 func die() -> void:
 	is_dying = true
 	remove_from_group("enemies")
+	$CollisionShape2D.set_deferred("disabled", true)
 	spawn_xp_gem()
-	death_particles.emitting = true
-	sprite.visible = false
-	animation_player.stop()
-	await get_tree().create_timer(0.3).timeout
-	queue_free()
+	ParticleManager.spawn(DEATH_PARTICLES_SCENE, global_position)
+	call_deferred("queue_free")
 
 func spawn_xp_gem() -> void:
 	if enemy_data.xp_gem_data == null:
 		return
-	var gem = XP_GEM_SCENE.instantiate()
-	get_tree().current_scene.call_deferred("add_child", gem)
-	gem.global_position = global_position
-	gem.setup(enemy_data.xp_gem_data)
+	GemManager.spawn_gem(enemy_data.xp_gem_data, global_position)
 
 func _on_damage_area_area_entered(area: Area2D) -> void:
 	if area.name == "Hitbox":
@@ -95,3 +106,20 @@ func flash_damage() -> void:
 	var tween = create_tween()
 	tween.tween_property(sprite, "modulate", Color.RED, 0.05)
 	tween.tween_property(sprite, "modulate", Color.WHITE, 0.05)
+
+func apply_stun(duration: float) -> void:
+	if is_stunned:
+		return
+	is_stunned = true
+	stun_movement = Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized() * (speed * 0.15)
+	
+	stun_effect_instance = STUN_EFFECT_SCENE.instantiate()
+	add_child(stun_effect_instance)
+	
+	await get_tree().create_timer(duration).timeout
+	
+	is_stunned = false
+	stun_movement = Vector2.ZERO
+	if is_instance_valid(stun_effect_instance):
+		stun_effect_instance.queue_free()
+		stun_effect_instance = null

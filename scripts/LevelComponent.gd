@@ -9,9 +9,10 @@ var current_level: int = 1
 var current_xp: int = 0
 var equipped_weapons: Array = []
 var available_weapons: Array = []
+var health_component = null
 
 func get_xp_needed() -> int:
-	return 20 + (current_level - 1) * 10
+	return int(4 + pow(current_level, 1.85))
 
 func setup_weapons(p_available_weapons: Array) -> void:
 	available_weapons = p_available_weapons.duplicate()
@@ -23,6 +24,7 @@ func add_xp(amount: int) -> void:
 	while current_xp >= get_xp_needed():
 		current_xp -= get_xp_needed()
 		current_level += 1
+		print("Nivel actual: ", current_level)
 		level_up.emit(current_level)
 		var options = generate_options()
 		show_level_up_screen.emit(options)
@@ -45,7 +47,8 @@ func generate_options() -> Array:
 					"weapon_name": weapon.weapon_name,
 					"description": weapon.description,
 					"level": 1,
-					"weapon_data": weapon
+					"weapon_data": weapon,
+					"icon": weapon.icon
 				})
 	
 	# Agregar mejoras de armas equipadas
@@ -61,7 +64,8 @@ func generate_options() -> Array:
 					"weapon_name": eq.weapon_data.weapon_name,
 					"description": upgrade_desc,
 					"level": next_level,
-					"weapon_instance": eq
+					"weapon_instance": eq,
+					"icon": eq.weapon_data.icon
 				})
 	
 	# Seleccionar 3 opciones aleatorias
@@ -73,7 +77,44 @@ func generate_options() -> Array:
 	while options.size() < 3:
 		options.append({})
 	
+	# Manejo de la carta de curación
+	# Manejo de la carta de curación
+	var everything_maxed = possible_options.is_empty()
+	
+	if is_player_hurt():
+		if everything_maxed:
+			# Si no hay nada que ofrecer, la curación siempre aparece
+			options[0] = make_heal_card()
+		elif randf() < 0.3:
+			# Buscar un espacio vacío primero
+			var empty_index = -1
+			for i in options.size():
+				if options[i].is_empty():
+					empty_index = i
+					break
+			
+			if empty_index != -1:
+				# Hay un espacio vacío, la curación lo ocupa sin quitar mejoras
+				options[empty_index] = make_heal_card()
+			else:
+				# No hay espacios vacíos, reemplaza una opción al azar
+				var replace_index = randi() % 3
+				options[replace_index] = make_heal_card()
+	
 	return options
+
+func make_heal_card() -> Dictionary:
+	return {
+		"type": "heal",
+		"weapon_name": "Curación",
+		"description": "Recupera 1 corazón",
+		"level": 0
+	}
+
+func is_player_hurt() -> bool:
+	if health_component == null:
+		return false
+	return health_component.current_health < health_component.max_health
 
 func register_weapon(weapon_instance) -> void:
 	equipped_weapons.append(weapon_instance)

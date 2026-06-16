@@ -8,6 +8,7 @@
 script = ExtResource("1_5owmk")
 character_name = "Caballero"
 max_health = 8
+speed = 110.0
 initial_weapon = ExtResource("1_0gch8")
 sprite_frames = ExtResource("3_6exs8")
 metadata/_custom_type_script = "uid://dl4a60qiydx0l"

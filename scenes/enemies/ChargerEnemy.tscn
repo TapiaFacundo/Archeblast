@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://ddc6hdsr3gciw"]
+
+[ext_resource type="Script" uid="uid://dlnnxoxrc74xd" path="res://scripts/ChargerEnemy.gd" id="1_8ty0y"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lo8xt"]
+radius = 14.0
+height = 38.0
+
+[sub_resource type="Animation" id="Animation_lo8xt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_8ty0y"]
+resource_name = "walk"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.06981317007977318, 0.06981317007977318, -0.06981317007977318]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uimhk"]
+_data = {
+&"RESET": SubResource("Animation_lo8xt"),
+&"walk": SubResource("Animation_8ty0y")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8ty0y"]
+
+[node name="ChargerEnemy" type="CharacterBody2D" unique_id=2113442411]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_8ty0y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2013364992]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1994134646]
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_lo8xt")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=162337523]
+libraries/ = SubResource("AnimationLibrary_uimhk")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=908898923]
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=462629524]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_8ty0y")

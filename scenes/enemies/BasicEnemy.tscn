@@ -48,16 +48,6 @@ _data = {
 radius = 8.0
 height = 28.0
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_i3qac"]
-particle_flag_disable_z = true
-spread = 180.0
-initial_velocity_min = 50.0
-initial_velocity_max = 150.0
-gravity = Vector3(0, 98, 0)
-scale_min = 2.0
-scale_max = 4.0
-color = Color(0.76020277, 3.706068e-06, 4.813075e-07, 1)
-
 [node name="BasicEnemy" type="CharacterBody2D" unique_id=1359255779]
 collision_layer = 2
 collision_mask = 2
@@ -77,9 +67,3 @@ collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=1308022865]
 shape = SubResource("CapsuleShape2D_i3qac")
-
-[node name="DeathParticles" type="GPUParticles2D" parent="." unique_id=1091095154]
-emitting = false
-one_shot = true
-explosiveness = 1.0
-process_material = SubResource("ParticleProcessMaterial_i3qac")

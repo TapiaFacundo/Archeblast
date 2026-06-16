@@ -8,9 +8,11 @@
 [resource]
 script = ExtResource("1_cjv7g")
 enemy_name = "Brujo"
-max_health = 80.0
+max_health = 40.0
 speed = 60.0
 texture = ExtResource("2_wu6xe")
 xp_gem_data = ExtResource("4_6ua7w")
 shoot_texture = ExtResource("2_6ua7w")
+damage_radius = 8.0
+damage_height = 20.0
 metadata/_custom_type_script = "uid://gjs5k3vg71h7"

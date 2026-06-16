@@ -12,7 +12,7 @@ position = Vector2(27, 0)
 texture = ExtResource("1_nnj0j")
 
 [node name="Timer" type="Timer" parent="." unique_id=11542225]
-wait_time = 0.8
+wait_time = 0.9
 autostart = true
 
 [node name="MuzzlePoint" type="Marker2D" parent="." unique_id=123425974]

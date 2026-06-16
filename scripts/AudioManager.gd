@@ -6,6 +6,7 @@ var sfx_players: Array[AudioStreamPlayer] = []
 var music_player: AudioStreamPlayer
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	for i in POOL_SIZE:
 		var player = AudioStreamPlayer.new()
 		add_child(player)

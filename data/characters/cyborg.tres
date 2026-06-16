@@ -8,6 +8,7 @@
 script = ExtResource("1_yrcpy")
 character_name = "Cyborg"
 max_health = 5
+speed = 110.0
 attack_speed = 0.9
 melee_damage = 0.9
 ranged_damage = 1.25

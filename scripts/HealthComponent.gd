@@ -34,6 +34,11 @@ func start_invincibility() -> void:
 	await get_tree().create_timer(invincibility_time).timeout
 	is_invincible = false
 
+func start_silent_invincibility(duration: float) -> void:
+	is_invincible = true
+	await get_tree().create_timer(duration).timeout
+	is_invincible = false
+
 func heal(amount: int) -> void:
 	current_health = min(current_health + amount, max_health)
 	health_changed.emit(current_health)

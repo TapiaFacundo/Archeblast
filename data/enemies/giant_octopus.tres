@@ -7,10 +7,12 @@
 [resource]
 script = ExtResource("1_b7hvc")
 enemy_name = "Pulpo Gigante"
-max_health = 500.0
+max_health = 150.0
 speed = 50.0
 texture = ExtResource("2_v3lsx")
 xp_gem_data = ExtResource("3_v3lsx")
 animation_speed = 0.6
 knockback_resistance = 0.6
+damage_radius = 35.0
+damage_height = 25.0
 metadata/_custom_type_script = "uid://gjs5k3vg71h7"

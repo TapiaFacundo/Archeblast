@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://c58x7ynvgsra0"]
 
+[ext_resource type="Texture2D" uid="uid://beobjweym7c3t" path="res://assets/sprites/ui/ClubIcon.png" id="1_6o02y"]
 [ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="1_lml4h"]
 [ext_resource type="PackedScene" uid="uid://b5yvo3rlb1t30" path="res://scenes/weapons/Club.tscn" id="1_s85st"]
 
@@ -8,5 +9,6 @@ script = ExtResource("1_lml4h")
 weapon_name = "Garrote"
 description = "Bonk"
 scene = ExtResource("1_s85st")
-upgrade_descriptions = Array[String](["+ velocidad ataque", "+10 daño", "+ empuje\\n+ tamaño arma", "EVOLUCIÓN", "+40 de daño", "+ velocidad ataque\\n+ empuje", "+75 daño\\n+ tamaño arma"])
+upgrade_descriptions = Array[String](["+ velocidad ataque", "+15 daño", "+ empuje\\n+ tamaño arma", "EVOLUCIÓN", "+50 de daño", "+ velocidad ataque\\n+ empuje", "+75 daño\\n+ tamaño arma"])
+icon = ExtResource("1_6o02y")
 metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

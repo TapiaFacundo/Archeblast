@@ -2,15 +2,16 @@ class_name EnemySpawner
 extends Node2D
 
 @export var factions: Array[Faction] = []
-@export var faction_duration: float = 180.0
-@export var health_increase_per_faction: float = 0.2
+@export var health_increase_per_minute: float = 0.4
 
 var player: Node2D
 var elapsed_time: float = 0.0
 var spawn_accumulator: float = 0.0
-var current_faction_index: int = 0
 var health_multiplier: float = 1.0
-var faction_timer: float = 0.0
+
+var current_faction_index: int = 0
+var current_phase_index: int = 0
+var phase_timer: float = 0.0
 
 func setup(p_player: Node2D) -> void:
 	player = p_player
@@ -20,34 +21,56 @@ func _process(delta: float) -> void:
 		return
 	
 	elapsed_time += delta
-	faction_timer += delta
+	update_health_multiplier()
 	
-	if faction_timer >= faction_duration:
-		faction_timer = 0.0
-		advance_faction()
+	advance_phase(delta)
 	
-	spawn_accumulator += get_current_frequency() * delta
+	var phase = get_current_phase()
+	if phase == null:
+		return
+	
+	spawn_accumulator += (phase.spawn_frequency) * delta
 	while spawn_accumulator >= 1.0:
 		spawn_accumulator -= 1.0
-		spawn_enemy()
+		spawn_enemy(phase)
 
-func advance_faction() -> void:
-	current_faction_index = (current_faction_index + 1) % factions.size()
-	health_multiplier += health_increase_per_faction
-
-func get_current_frequency() -> float:
+func update_health_multiplier() -> void:
 	var minutes = elapsed_time / 60.0
-	return 0.75 + (minutes * 0.25)
+	health_multiplier = 1.0 + (minutes * health_increase_per_minute)
+
+func advance_phase(delta: float) -> void:
+	phase_timer += delta
+	var phase = get_current_phase()
+	if phase == null:
+		return
+	
+	if phase_timer >= phase.duration:
+		phase_timer = 0.0
+		current_phase_index += 1
+		
+		if current_phase_index >= get_current_faction().phases.size():
+			current_phase_index = 0
+			current_faction_index = (current_faction_index + 1) % factions.size()
 
 func get_current_faction() -> Faction:
 	return factions[current_faction_index]
 
-func get_available_entries() -> Array:
-	var available = []
-	for entry in get_current_faction().spawn_entries:
-		if faction_timer >= entry.unlock_time:
-			available.append(entry)
-	return available
+func get_current_phase() -> SpawnPhase:
+	var faction = get_current_faction()
+	if faction.phases.is_empty():
+		return null
+	if current_phase_index >= faction.phases.size():
+		return null
+	return faction.phases[current_phase_index]
+
+func spawn_enemy(phase: SpawnPhase) -> void:
+	if phase.spawn_entries.is_empty():
+		return
+	var entry = pick_weighted(phase.spawn_entries)
+	var enemy = entry.enemy_scene.instantiate()
+	enemy.global_position = get_spawn_position()
+	get_parent().get_node("Enemies").add_child(enemy)
+	enemy.setup(entry.enemy_data, player, health_multiplier)
 
 func pick_weighted(entries: Array) -> EnemySpawnEntry:
 	var total = 0.0
@@ -60,16 +83,6 @@ func pick_weighted(entries: Array) -> EnemySpawnEntry:
 		if r <= cumulative:
 			return e
 	return entries[0]
-
-func spawn_enemy() -> void:
-	var available = get_available_entries()
-	if available.is_empty():
-		return
-	var entry = pick_weighted(available)
-	var enemy = entry.enemy_scene.instantiate()
-	enemy.global_position = get_spawn_position()
-	get_parent().get_node("Enemies").add_child(enemy)
-	enemy.setup(entry.enemy_data, player, health_multiplier)
 
 func get_spawn_position() -> Vector2:
 	var camera = player.get_node("Camera2D")

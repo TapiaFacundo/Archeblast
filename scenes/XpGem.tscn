@@ -9,6 +9,7 @@ radius = 5.0
 radius = 50.0
 
 [node name="XpGem" type="Area2D" unique_id=32507743]
+z_index = -1
 collision_layer = 32
 script = ExtResource("1_n4due")
 

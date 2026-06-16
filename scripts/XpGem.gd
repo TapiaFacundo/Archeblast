@@ -23,6 +23,7 @@ func setup(data: XpGemData) -> void:
 	attraction_shape.shape = circle
 
 func _ready() -> void:
+	add_to_group("xp_gems")
 	body_entered.connect(_on_body_entered)
 	attraction_area.body_entered.connect(_on_attraction_area_body_entered)
 
@@ -42,3 +43,6 @@ func _on_body_entered(body: Node2D) -> void:
 			body.get_node("LevelComponent").add_xp(xp_value)
 		AudioManager.play_sfx(PICKUP_SOUND, -15.0)
 		queue_free()
+
+func add_value(amount: int) -> void:
+	xp_value += amount

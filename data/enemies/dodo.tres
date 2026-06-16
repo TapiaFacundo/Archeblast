@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://cxdb28fnblisf"]
+
+[ext_resource type="Script" uid="uid://gjs5k3vg71h7" path="res://scripts/resources/EnemyData.gd" id="1_ncnbn"]
+[ext_resource type="Texture2D" uid="uid://prc41tfokm1" path="res://assets/sprites/enemies/Dodo.png" id="2_66uu7"]
+[ext_resource type="Resource" uid="uid://bv183xl40v4c8" path="res://data/xp_gems/gem_yellow.tres" id="3_4oo77"]
+
+[resource]
+script = ExtResource("1_ncnbn")
+enemy_name = "Dodo"
+max_health = 50.0
+speed = 80.0
+texture = ExtResource("2_66uu7")
+xp_gem_data = ExtResource("3_4oo77")
+damage_radius = 8.0
+damage_height = 28.0
+metadata/_custom_type_script = "uid://gjs5k3vg71h7"

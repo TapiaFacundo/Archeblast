@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c3jbuggfisif5"]
+
+[ext_resource type="Texture2D" uid="uid://bp7834shdtbqg" path="res://assets/sprites/weapons/CorteExtra.png" id="1_le2s0"]
+[ext_resource type="Script" uid="uid://bfmlm4vy2hv6c" path="res://scripts/ExtraSlash.gd" id="1_x530v"]
+
+[node name="ExtraSlash" type="Node2D" unique_id=380213371]
+script = ExtResource("1_x530v")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=156154152]
+
+[node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=1848360467]
+position = Vector2(0, -15)
+texture = ExtResource("1_le2s0")
+
+[node name="HitArea" type="Area2D" parent="Pivot" unique_id=1489155075]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Pivot/HitArea" unique_id=1493809492]
+polygon = PackedVector2Array(-1, 0, -24, -26, -24, -26, -8, -38, -8, -38, 8, -38, 23, -27, 1, 0)

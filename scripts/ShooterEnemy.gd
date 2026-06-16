@@ -3,6 +3,10 @@ extends CharacterBody2D
 
 const ENEMY_PROJECTILE_SCENE = preload("res://scenes/enemies/EnemyProyectile.tscn")
 const XP_GEM_SCENE = preload("res://scenes/XpGem.tscn")
+const DEATH_PARTICLES_SCENE = preload("res://scenes/effects/DeathParticles.tscn")
+const HIT_PARTICLES_SCENE = preload("res://scenes/effects/HitParticles.tscn")
+const STUN_EFFECT_SCENE = preload("res://scenes/effects/StunEffect.tscn")
+var stun_effect_instance: Node = null
 
 @onready var sprite = $Sprite2D
 @onready var animation_player = $AnimationPlayer
@@ -23,8 +27,11 @@ var knockback_velocity: Vector2 = Vector2.ZERO
 var current_state: State = State.APPROACH
 var shoot_range: float = 190.0
 var retreat_range: float = 130.0
-var shoot_cooldown: float = 1.3
+var shoot_cooldown: float = 3.0
 var shoot_timer: float = 0.0
+
+var is_stunned: bool = false
+var stun_movement: Vector2 = Vector2.ZERO
 
 func setup(data: EnemyData, p_player: Node2D,  health_mult: float = 1.0) -> void:
 	enemy_data = data
@@ -48,6 +55,16 @@ func _physics_process(delta: float) -> void:
 			knockback_velocity = Vector2.ZERO
 		move_and_slide()
 		return
+	
+	if is_stunned:
+		velocity = stun_movement
+		animation_player.stop()
+		sprite.rotation_degrees = 0
+		move_and_slide()
+		return
+	
+	if shoot_timer < shoot_cooldown:
+		shoot_timer += delta
 	
 	var distance = global_position.distance_to(player.global_position)
 	update_state(distance)
@@ -87,7 +104,6 @@ func execute_state(delta: float) -> void:
 			sprite.flip_h = direction.x < 0
 			animation_player.stop()
 			sprite.rotation_degrees = 0
-			shoot_timer += delta
 			if shoot_timer >= shoot_cooldown:
 				shoot_timer = 0.0
 				shoot()
@@ -114,6 +130,7 @@ func take_damage(amount: float) -> void:
 		return
 	current_health -= amount
 	flash_damage()
+	ParticleManager.spawn(HIT_PARTICLES_SCENE, global_position)
 	if current_health <= 0:
 		die()
 
@@ -125,6 +142,7 @@ func flash_damage() -> void:
 func die() -> void:
 	is_dying = true
 	remove_from_group("enemies")
+	ParticleManager.spawn(DEATH_PARTICLES_SCENE, global_position)
 	spawn_xp_gem()
 	call_deferred("queue_free")
 
@@ -138,6 +156,23 @@ func spawn_xp_gem() -> void:
 
 func apply_knockback(force: Vector2) -> void:
 	knockback_velocity = force
+
+func apply_stun(duration: float) -> void:
+	if is_stunned:
+		return
+	is_stunned = true
+	stun_movement = Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized() * (speed * 0.15)
+	
+	stun_effect_instance = STUN_EFFECT_SCENE.instantiate()
+	add_child(stun_effect_instance)
+	
+	await get_tree().create_timer(duration).timeout
+	
+	is_stunned = false
+	stun_movement = Vector2.ZERO
+	if is_instance_valid(stun_effect_instance):
+		stun_effect_instance.queue_free()
+		stun_effect_instance = null
 
 func _on_damage_area_area_entered(area: Area2D) -> void:
 	if area.name == "Hitbox":

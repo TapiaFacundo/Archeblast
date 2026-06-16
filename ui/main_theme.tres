@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://t3474pu7ldvr"]
+
+[ext_resource type="FontFile" uid="uid://taf43wau20eg" path="res://assets/fonts/TTF/dogicabold.ttf" id="1_g1fjd"]
+
+[resource]
+default_font = ExtResource("1_g1fjd")

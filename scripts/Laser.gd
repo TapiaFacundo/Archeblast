@@ -13,8 +13,10 @@ const SHOOT_SOUND = preload("res://assets/audio/sfx/Laser.mp3")
 var weapon_data: WeaponData = null
 var current_level: int = 1
 var player: Node2D = null
-var damage: float = 50.0
+var damage: float = 45.0
 var is_charging: bool = false
+var fragment_count: int = 0
+var fragment_damage_percent: float = 0.0
 
 func setup(p_player: Node2D) -> void:
 	player = p_player
@@ -63,7 +65,8 @@ func _on_timer_timeout() -> void:
 
 func fire(direction: Vector2) -> void:
 	var projectile = LASER_PROJECTILE_SCENE.instantiate()
-	projectile.setup(direction, damage)
+	var frag_dmg = damage * fragment_damage_percent
+	projectile.setup(direction, damage, fragment_count, frag_dmg)
 	get_tree().current_scene.add_child(projectile)
 	projectile.global_position = muzzle_point.global_position
 
@@ -71,16 +74,19 @@ func upgrade() -> void:
 	current_level += 1
 	match current_level:
 		2:
-			damage += 25.0
+			damage += 30.0
 		3:
 			timer.wait_time = max(timer.wait_time - 0.1, 0.2)
 		4:
 			damage += 25.0
 		5:
-			pass
+			fragment_count = 3
+			fragment_damage_percent = 0.25
 		6:
 			damage += 50.0
 		7:
 			timer.wait_time = max(timer.wait_time - 0.15, 0.2)
 		8:
 			damage += 100.0
+			fragment_count = 7
+			fragment_damage_percent = 0.75

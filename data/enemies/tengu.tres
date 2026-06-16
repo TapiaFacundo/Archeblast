@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://cqyj4cxmyti4y"]
+
+[ext_resource type="Script" uid="uid://gjs5k3vg71h7" path="res://scripts/resources/EnemyData.gd" id="1_rew01"]
+[ext_resource type="Texture2D" uid="uid://b71yg2b6gsuje" path="res://assets/sprites/enemies/TenguAtaca.png" id="2_t5ko8"]
+[ext_resource type="Texture2D" uid="uid://chgcuwv6y1bla" path="res://assets/sprites/enemies/Tengu.png" id="3_rf56m"]
+[ext_resource type="Resource" uid="uid://dcopokqhiou5n" path="res://data/xp_gems/gem_blue.tres" id="4_37v16"]
+
+[resource]
+script = ExtResource("1_rew01")
+enemy_name = "Tengu"
+max_health = 40.0
+speed = 60.0
+texture = ExtResource("3_rf56m")
+xp_gem_data = ExtResource("4_37v16")
+shoot_texture = ExtResource("2_t5ko8")
+damage_radius = 8.0
+damage_height = 27.0
+metadata/_custom_type_script = "uid://gjs5k3vg71h7"

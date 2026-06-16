@@ -4,6 +4,7 @@
 
 [node name="LevelUpScreen" type="CanvasLayer" unique_id=1153766845]
 process_mode = 3
+visible = false
 script = ExtResource("1_rnnc6")
 
 [node name="Background" type="ColorRect" parent="." unique_id=2039032723]
@@ -33,3 +34,18 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ConfirmButton" type="Button" parent="." unique_id=1249621832]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = 168.0
+offset_right = 44.0
+offset_bottom = 199.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+text = "Confirmar"

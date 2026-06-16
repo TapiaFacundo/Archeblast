@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ixu60shisb1h"]
 
 [ext_resource type="PackedScene" uid="uid://dg0fqgaxfdedy" path="res://scenes/weapons/Laser.tscn" id="1_5it7j"]
+[ext_resource type="Texture2D" uid="uid://bwr6yew17woh7" path="res://assets/sprites/ui/LaserIcon.png" id="1_ddmgl"]
 [ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="1_imijj"]
 
 [resource]
@@ -9,4 +10,5 @@ weapon_name = "Láser"
 description = "Piu piu piu"
 scene = ExtResource("1_5it7j")
 upgrade_descriptions = Array[String](["+25 daño", "+ velocidad ataque", "+25 daño", "EVOLUCIÓN", "+50 daño", "+ velocidad ataque", "+100 daño"])
+icon = ExtResource("1_ddmgl")
 metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

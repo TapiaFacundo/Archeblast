@@ -10,6 +10,17 @@ extends CharacterBody2D
 @onready var virtual_joystick = $"../VirtualJoystick"
 
 @export var character_data: CharacterData
+
+const PLAYER_DEATH_PARTICLES = preload("res://scenes/effects/PlayerDeathParticles.tscn")
+
+const LEVEL_UP_SOUND = preload("res://assets/audio/sfx/Level up.mp3")
+const GAME_OVER_SOUND = preload("res://assets/audio/sfx/GameOver.mp3")
+const DAMAGE_SOUNDS = [
+	preload("res://assets/audio/sfx/Damage1.ogg"),
+	preload("res://assets/audio/sfx/Damage2.ogg"),
+	preload("res://assets/audio/sfx/Damage3.ogg")
+]
+
 var last_direction: Vector2 = Vector2.RIGHT
 
 func _ready() -> void:
@@ -32,6 +43,7 @@ func _ready() -> void:
 	level_up_screen.option_selected.connect(_on_option_selected)
 	var all_weapons = preload("res://data/weapons/all_weapons.tres")
 	level_component.setup_weapons(all_weapons.weapons)
+	level_component.health_component = health_component
 	weapon_manager.equip_weapon(character_data.initial_weapon)
 	level_component.register_weapon(weapon_manager.get_child(0))
 	health_component.health_changed.connect(_on_health_changed)
@@ -57,7 +69,25 @@ func get_input_direction() -> Vector2:
 	return virtual_joystick.get_direction()
 
 func _on_died() -> void:
+	set_physics_process(false)
+	$WeaponManager.process_mode = Node.PROCESS_MODE_DISABLED
+	$WeaponManager.visible = false
+	$Hitbox/CollisionShape2D.set_deferred("disabled", true)
 	virtual_joystick.reset()
+	AudioManager.play_sfx(GAME_OVER_SOUND, -5.0)
+	
+	var tween = create_tween()
+	tween.tween_property(animated_sprite, "modulate", Color(1.5, 0.2, 0.2, 1.0), 0.6)
+	await tween.finished
+	
+	ParticleManager.spawn(PLAYER_DEATH_PARTICLES, global_position)
+	
+	var fade_tween = create_tween()
+	fade_tween.tween_property(animated_sprite, "modulate:a", 0.0, 1.0)
+	await fade_tween.finished
+	
+	await get_tree().create_timer(0.9).timeout
+	
 	game_over.show_game_over()
 
 func _on_health_changed(current_health: int) -> void:
@@ -67,8 +97,8 @@ func _on_xp_changed(current_xp: int, xp_needed: int) -> void:
 	hud.update_xp(current_xp, xp_needed)
 
 func _on_level_up(new_level: int) -> void:
-	print("Nivel: ", new_level)
 	hud.update_xp(0, level_component.get_xp_needed())
+	AudioManager.play_sfx(LEVEL_UP_SOUND, -8.0)
 
 func camera_shake(intensity: float, duration: float) -> void:
 	var tween = create_tween()
@@ -77,20 +107,46 @@ func camera_shake(intensity: float, duration: float) -> void:
 		tween.tween_property($Camera2D, "offset", Vector2(randf_range(-intensity, intensity), randf_range(-intensity, intensity)), duration / 5)
 	tween.tween_property($Camera2D, "offset", original_offset, 0.1)
 
+func camera_zoom_punch() -> void:
+	var camera = $Camera2D
+	var base_zoom = camera.zoom
+	var punch_zoom = base_zoom * 1.1
+	
+	var tween = create_tween()
+	tween.tween_property(camera, "zoom", punch_zoom, 0.08)
+	tween.tween_property(camera, "zoom", base_zoom, 0.15)
+
 func _on_show_level_up_screen(options: Array) -> void:
+	var has_valid_option = false
+	for option in options:
+		if not option.is_empty():
+			has_valid_option = true
+			break
+	
+	if not has_valid_option:
+		return
+	
 	virtual_joystick.reset()
 	level_up_screen.show_options(options)
 
 func _on_option_selected(data: Dictionary) -> void:
 	if data.is_empty():
+		health_component.start_silent_invincibility(1.0)
 		return
 	if data.type == "new_weapon":
 		weapon_manager.equip_weapon(data.weapon_data)
 		level_component.register_weapon(weapon_manager.get_child(weapon_manager.get_child_count() - 1))
 	elif data.type == "upgrade_weapon":
 		data.weapon_instance.upgrade()
+	elif data.type == "heal":
+		health_component.heal(1)
+	health_component.start_silent_invincibility(1.0)
 
 func _on_damaged() -> void:
+	var random_sound = DAMAGE_SOUNDS[randi() % DAMAGE_SOUNDS.size()]
+	AudioManager.play_sfx(random_sound, -5.0)
+	camera_zoom_punch()
+	
 	var blink_count = 5
 	var blink_duration = 0.1
 	for i in blink_count:

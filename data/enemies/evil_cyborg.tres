@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://eh2hogtsbnla"]
+
+[ext_resource type="Script" uid="uid://gjs5k3vg71h7" path="res://scripts/resources/EnemyData.gd" id="1_gxqgw"]
+[ext_resource type="Texture2D" uid="uid://2xxa4a7nypp4" path="res://assets/sprites/enemies/CyborgMalo.png" id="2_m0niw"]
+[ext_resource type="Resource" uid="uid://dcopokqhiou5n" path="res://data/xp_gems/gem_blue.tres" id="3_4lrsq"]
+
+[resource]
+script = ExtResource("1_gxqgw")
+enemy_name = "Cyborg Malo"
+max_health = 150.0
+speed = 50.0
+texture = ExtResource("2_m0niw")
+xp_gem_data = ExtResource("3_4lrsq")
+animation_speed = 0.6
+knockback_resistance = 0.6
+damage_radius = 16.0
+damage_height = 35.0
+metadata/_custom_type_script = "uid://gjs5k3vg71h7"

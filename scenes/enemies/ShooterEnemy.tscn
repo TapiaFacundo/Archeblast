@@ -44,7 +44,7 @@ _data = {
 &"walk": SubResource("Animation_e5cwk")
 }
 
-[node name="ShooterEnemy" type="CharacterBody2D" unique_id=872798807]
+[node name="ShooterEnemy" type="CharacterBody2D" unique_id=872798807 groups=["enemies"]]
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_e5cwk")

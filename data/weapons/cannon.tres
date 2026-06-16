@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://c6gqghdqldrfx"]
 
 [ext_resource type="PackedScene" uid="uid://7rltvlxqwh0c" path="res://scenes/weapons/Cannon.tscn" id="1_b64jp"]
+[ext_resource type="Texture2D" uid="uid://bj6h8j4i730q" path="res://assets/sprites/ui/CannonIcon.png" id="1_ib6rg"]
 [ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="1_scxv7"]
 
 [resource]
@@ -9,4 +10,5 @@ weapon_name = "Cañon"
 description = "Nada lo detiene"
 scene = ExtResource("1_b64jp")
 upgrade_descriptions = Array[String](["+ velocidad ataque", "+50 daño", "+ tamaño bala", "EVOLUCIÓN", "+ empuje\\n+ tamaño bala", "+ velocidad ataque", "+100 daño"])
+icon = ExtResource("1_ib6rg")
 metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

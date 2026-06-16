@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://da2j45jr22hef"]
+
+[ext_resource type="Texture2D" uid="uid://cnj0up7onprfr" path="res://assets/sprites/enemies/Estrellas.png" id="1_q8t20"]
+[ext_resource type="Script" uid="uid://kby5gvcvluxh" path="res://scripts/StunEffect.gd" id="2_eng1h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wkjrc"]
+atlas = ExtResource("1_q8t20")
+region = Rect2(0, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btnx1"]
+atlas = ExtResource("1_q8t20")
+region = Rect2(32, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fh6f4"]
+atlas = ExtResource("1_q8t20")
+region = Rect2(64, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0ipi"]
+atlas = ExtResource("1_q8t20")
+region = Rect2(96, 0, 32, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_45la7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wkjrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btnx1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fh6f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0ipi")
+}],
+"loop": true,
+"name": &"spin",
+"speed": 10.0
+}]
+
+[node name="StunEffect" type="AnimatedSprite2D" unique_id=385851030]
+position = Vector2(0, -29)
+sprite_frames = SubResource("SpriteFrames_45la7")
+animation = &"spin"
+frame = 1
+frame_progress = 0.7115421
+script = ExtResource("2_eng1h")

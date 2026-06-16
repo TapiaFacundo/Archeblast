@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_mfsdh")
 character_name = "Pirata"
-speed = 110.0
+speed = 120.0
 attack_speed = 0.8
 damage = 1.4
 initial_weapon = ExtResource("1_knjvn")

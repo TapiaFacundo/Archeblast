@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c6q70hldt5cor"]
+
+[ext_resource type="Script" uid="uid://bpi4sdfb7401w" path="res://scripts/LaserFragment.gd" id="1_vqch3"]
+[ext_resource type="Texture2D" uid="uid://bd8yy8epvrmgn" path="res://assets/sprites/weapons/BalaLaser.png" id="2_6m60d"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_78rab"]
+
+[node name="LaserFragment" type="Area2D" unique_id=482916755]
+scale = Vector2(0.5, 0.5)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_vqch3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=47289819]
+texture = ExtResource("2_6m60d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=81555837]
+shape = SubResource("CircleShape2D_78rab")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=156860223]
