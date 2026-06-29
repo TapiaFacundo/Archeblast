@@ -13,4 +13,5 @@ speed = 60.0
 texture = ExtResource("3_vycko")
 xp_gem_data = ExtResource("4_5q51o")
 shoot_texture = ExtResource("2_5q51o")
+body_height = 20.0
 metadata/_custom_type_script = "uid://gjs5k3vg71h7"

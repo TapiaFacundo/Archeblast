@@ -3,6 +3,16 @@
 [ext_resource type="Script" uid="uid://87nwxgmvgrka" path="res://scripts/HUD.gd" id="1_kw0id"]
 [ext_resource type="Texture2D" uid="uid://bxkibtn56dr54" path="res://assets/sprites/Corazon.png" id="2_6ll6g"]
 [ext_resource type="Texture2D" uid="uid://3s2t703ply0k" path="res://assets/sprites/CorazonVacio.png" id="3_ig75s"]
+[ext_resource type="FontFile" uid="uid://c8quvoiqmww42" path="res://assets/fonts/SF Pixelate Bold.ttf" id="4_ig75s"]
+[ext_resource type="Texture2D" uid="uid://beo3rx50r6gxl" path="res://assets/sprites/ui/BotonPausa.png" id="5_4ed8p"]
+[ext_resource type="Texture2D" uid="uid://db70r08eekt0v" path="res://assets/sprites/ui/BotonPausaPresionado.png" id="6_rnyu1"]
+[ext_resource type="Texture2D" uid="uid://cxsuujiks23uc" path="res://assets/sprites/ui/FlechaIndicadora.png" id="7_jlufg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ig75s"]
+bg_color = Color(0.10980392, 0.10980392, 0.10980392, 0.47058824)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6ll6g"]
+bg_color = Color(0, 0.7921569, 0.8, 0.7058824)
 
 [node name="HUD" type="CanvasLayer" unique_id=2005467770]
 script = ExtResource("1_kw0id")
@@ -14,13 +24,34 @@ process_mode = 3
 anchors_preset = -1
 anchor_right = 1.0
 offset_bottom = 30.0
+theme_override_styles/background = SubResource("StyleBoxFlat_ig75s")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6ll6g")
 max_value = 50.0
+show_percentage = false
+
+[node name="LevelLabel" type="Label" parent="XpBar" unique_id=1935429155]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -8.0
+offset_right = 20.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_ig75s")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
 
 [node name="HeartContainer" type="GridContainer" parent="." unique_id=1107282386]
 anchors_preset = -1
+anchor_left = 0.0050000004
 anchor_right = 0.25
 anchor_bottom = 0.1
-offset_left = 5.0
+offset_left = 0.19999981
 offset_top = 35.0
 columns = 4
 
@@ -33,3 +64,22 @@ offset_top = 33.0
 offset_right = 20.0
 offset_bottom = 56.0
 grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_ig75s")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="PauseButton" type="TextureButton" parent="." unique_id=1161708946]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -71.0
+offset_top = 39.0
+offset_right = -7.0
+offset_bottom = 103.0
+grow_horizontal = 0
+texture_normal = ExtResource("5_4ed8p")
+texture_pressed = ExtResource("6_rnyu1")
+
+[node name="ItemArrow" type="Sprite2D" parent="." unique_id=1645067740]
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("7_jlufg")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://bpd8myr56m6ii"]
+
+[ext_resource type="Texture2D" uid="uid://fc66p87v88yl" path="res://assets/sprites/ui/BombIcon.png" id="1_a06g6"]
+[ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="1_dtg17"]
+[ext_resource type="PackedScene" uid="uid://fqpgpreb1dhq" path="res://scenes/weapons/BombLauncher.tscn" id="2_tmxmd"]
+
+[resource]
+script = ExtResource("1_dtg17")
+weapon_id = "bomb"
+weapon_name = "Bomba"
+description = "Hace Kaboom"
+scene = ExtResource("2_tmxmd")
+upgrade_descriptions = Array[String](["Ataca más rápido", "+66% daño", "+radio explosión", "EVOLUCIÓN\\nLas explosiones dejan fuego en el suelo", "+75% daño\\n+radio explosión\\n+cantidad fuego", "Ataca más rápido\\n+tamaño fuego\\n+cantidad fuego", "+71% daño\\n+radio explosión\\n+duración fuego"])
+icon = ExtResource("1_a06g6")
+weapon_type = "ranged"
+price = 175
+archetype_id = "pirata"
+metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

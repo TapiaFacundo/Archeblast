@@ -3,6 +3,7 @@ extends Node2D
 
 const SLASH_EFFECT_SCENE = preload("res://scenes/weapons/SlashEffect.tscn")
 const SLASH_SOUND = preload("res://assets/audio/sfx/Katana.mp3")
+const INSTAKILL_SOUND = preload("res://assets/audio/sfx/Instakill.mp3")
 
 @onready var animated_sprite = $AnimatedSprite2D
 @onready var timer = $Timer
@@ -16,13 +17,27 @@ var max_targets: int = 3
 var slashes_per_enemy: int = 4
 var instakill_chance: float = 0.0
 var ready_to_attack: bool = false
+var damage_multiplier: float = 1.0
+var attack_speed: float = 1.0
+var base_wait_time: float = 0.0
 
 func setup(p_player: Node2D) -> void:
 	player = p_player
+	base_wait_time = timer.wait_time
 	timer.timeout.connect(_on_timer_timeout)
 	animated_sprite.visible = false
 
-func _process(delta: float) -> void:
+func apply_damage_multiplier(mult: float) -> void:
+	damage_multiplier = mult
+
+func apply_attack_speed(speed: float) -> void:
+	attack_speed = speed
+	update_timer()
+
+func update_timer() -> void:
+	timer.wait_time = base_wait_time / attack_speed
+
+func _process(_delta: float) -> void:
 	if ready_to_attack:
 		var targets = get_targets_in_radius()
 		if not targets.is_empty():
@@ -64,9 +79,10 @@ func attack_enemy(enemy: Node2D) -> void:
 		spawn_slash(enemy_position, is_instakill)
 		if is_instance_valid(enemy) and enemy.has_method("take_damage"):
 			if is_instakill and enemy.has_method("die") and not enemy.is_dying:
+				AudioManager.play_sfx(INSTAKILL_SOUND, -8.0)
 				enemy.die()
 			else:
-				enemy.take_damage(damage)
+				enemy.take_damage(damage * damage_multiplier)
 		await get_tree().create_timer(0.08).timeout
 
 func spawn_slash(pos: Vector2, is_instakill: bool = false) -> void:
@@ -91,21 +107,23 @@ func upgrade() -> void:
 	current_level += 1
 	match current_level:
 		2:
-			timer.wait_time = max(timer.wait_time - 0.5, 1.0)
+			base_wait_time = max(base_wait_time - 0.5, 1.0)
+			update_timer()
 		3:
 			max_targets += 3
 		4:
 			damage += 20
 		5:
 			instakill_chance = 0.01
-			max_targets += 4
 		6:
 			slashes_per_enemy += 2
 			attack_radius += 50
+			max_targets += 4
 		7:
-			timer.wait_time = max(timer.wait_time - 1, 1.0)
+			base_wait_time = max(base_wait_time - 1, 1.0)
+			update_timer()
 			instakill_chance = 0.02
-			damage += 50
+			damage += 25
 		8:
 			max_targets += 5
 			slashes_per_enemy += 1

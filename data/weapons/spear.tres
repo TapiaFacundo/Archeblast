@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://clf2ue8u1c1y4"]
+
+[ext_resource type="Texture2D" uid="uid://dorfgnfcbfmp3" path="res://assets/sprites/ui/SpearIcon.png" id="1_5biaq"]
+[ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="1_bcigp"]
+[ext_resource type="PackedScene" uid="uid://djweawfkfye4c" path="res://scenes/weapons/Spear.tscn" id="1_hq2x0"]
+
+[resource]
+script = ExtResource("1_bcigp")
+weapon_id = "spear"
+weapon_name = "Lanza"
+description = "Prohibido lanzarla"
+scene = ExtResource("1_hq2x0")
+upgrade_descriptions = Array[String](["Ataca más rápido", "+60% daño", "+alcance estocada\\nEstocada más rápida", "EVOLUCIÓN\\nEstocada con 3 lanzas", "+63% daño", "Ataca más rápido\\nEstocada más rápida", "+62% daño\\n+alcance estocada\\n+lanzas"])
+icon = ExtResource("1_5biaq")
+price = 100
+archetype_id = "caballero"
+metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

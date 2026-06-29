@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://fqpgpreb1dhq"]
+
+[ext_resource type="Script" uid="uid://dv222l6rw2lc7" path="res://scripts/BombLauncher.gd" id="1_hfdwi"]
+
+[node name="BombLauncher" type="Node2D" unique_id=1541919832]
+script = ExtResource("1_hfdwi")
+
+[node name="Timer" type="Timer" parent="." unique_id=2112375004]
+wait_time = 2.5
+autostart = true

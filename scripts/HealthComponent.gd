@@ -9,6 +9,7 @@ var max_health: int
 var current_health: int
 var is_invincible: bool = false
 var invincibility_time: float = 1.0
+var shield_active: bool = false
 
 func setup(p_max_health: int) -> void:
 	max_health = p_max_health
@@ -17,7 +18,7 @@ func setup(p_max_health: int) -> void:
 func take_damage(amount: int) -> void:
 	if current_health <= 0:
 		return
-	if is_invincible:
+	if is_invincible or shield_active:
 		return
 	
 	current_health -= amount
@@ -42,3 +43,6 @@ func start_silent_invincibility(duration: float) -> void:
 func heal(amount: int) -> void:
 	current_health = min(current_health + amount, max_health)
 	health_changed.emit(current_health)
+
+func set_shield(value: bool) -> void:
+	shield_active = value

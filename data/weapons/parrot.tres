@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ccola2gu4cykp"]
+
+[ext_resource type="Texture2D" uid="uid://dr1yci3oxgbox" path="res://assets/sprites/ui/ParrotIcon.png" id="1_7nvnq"]
+[ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="1_xdx8g"]
+[ext_resource type="PackedScene" uid="uid://c667crg1g60cc" path="res://scenes/weapons/ParrotLauncher.tscn" id="2_xe71y"]
+
+[resource]
+script = ExtResource("1_xdx8g")
+weapon_id = "parrot"
+weapon_name = "Loro"
+description = "El mejor amigo de un pirata"
+scene = ExtResource("2_xe71y")
+upgrade_descriptions = Array[String](["+50% daño", "Ataca más rápido\\n+velocidad loro", "+duración loro", "EVOLUCIÓN\\nSuelta plumas al volar", "+50% daño\\nAtaca más rápido\\nPlumas más seguido\\n+daño plumas", "+velocidad loro\\n+duración loro\\nPlumas más seguido", "+39% daño\\nAtaca más rápido\\n+cantidad plumas\\n+daño plumas"])
+icon = ExtResource("1_7nvnq")
+weapon_type = "ranged"
+price = 1000
+archetype_id = "pirata"
+metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

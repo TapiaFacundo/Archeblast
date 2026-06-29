@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AllArchetypes" format=3 uid="uid://cuokg0gg8m8gf"]
+
+[ext_resource type="Script" uid="uid://cu88avkk3r3hi" path="res://scripts/resources/CharacterArchetype.gd" id="1_w2r0l"]
+[ext_resource type="Resource" uid="uid://bcqxud7yl14bx" path="res://data/characters/archetypes/knight_archetype.tres" id="2_flffg"]
+[ext_resource type="Script" uid="uid://dq71vq8nrf2c0" path="res://scripts/resources/AllArchetypes.gd" id="2_wnfde"]
+[ext_resource type="Resource" uid="uid://d3idnwemamtku" path="res://data/characters/archetypes/pirate_archetype.tres" id="3_3ots3"]
+[ext_resource type="Resource" uid="uid://ba5k8e5r4t3ss" path="res://data/characters/archetypes/ninja_archetype.tres" id="4_l8ged"]
+[ext_resource type="Resource" uid="uid://cxke1beyg564d" path="res://data/characters/archetypes/caveman_archetype.tres" id="5_hdgnr"]
+[ext_resource type="Resource" uid="uid://bviulf5l2le13" path="res://data/characters/archetypes/cyborg_archetype.tres" id="6_vetm7"]
+
+[resource]
+script = ExtResource("2_wnfde")
+archetypes = Array[ExtResource("1_w2r0l")]([ExtResource("2_flffg"), ExtResource("3_3ots3"), ExtResource("4_l8ged"), ExtResource("5_hdgnr"), ExtResource("6_vetm7")])
+metadata/_custom_type_script = "uid://dq71vq8nrf2c0"

@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://clvrxhg1ind51" path="res://scripts/LevelComponent.gd" id="3_c3xxp"]
 [ext_resource type="Script" uid="uid://o4mv2iergwt" path="res://scripts/HealthComponent.gd" id="4_lvxji"]
 [ext_resource type="Script" uid="uid://dwnsn37qg8wrt" path="res://scripts/WeaponManager.gd" id="5_tpg5x"]
+[ext_resource type="Script" uid="uid://dclipg2un88ym" path="res://scripts/ShieldBubble.gd" id="6_c3xxp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c3xxp"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_524rm"]
 
@@ -23,6 +26,7 @@ script = ExtResource("3_c3xxp")
 script = ExtResource("4_lvxji")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1045697449]
+sprite_frames = SubResource("SpriteFrames_c3xxp")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=365885100]
 limit_left = 0
@@ -45,3 +49,6 @@ shape = SubResource("CapsuleShape2D_tpg5x")
 
 [node name="WeaponManager" type="Node2D" parent="." unique_id=1446095009]
 script = ExtResource("5_tpg5x")
+
+[node name="ShieldBubble" type="Node2D" parent="." unique_id=1220104430]
+script = ExtResource("6_c3xxp")

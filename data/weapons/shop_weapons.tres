@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AllWeapons" format=3 uid="uid://dsi1i7lfcespl"]
+
+[ext_resource type="Script" uid="uid://d1qt0855vir83" path="res://scripts/resources/AllWeapons.gd" id="1_0sjd4"]
+[ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="2_oxy0b"]
+[ext_resource type="Resource" uid="uid://clf2ue8u1c1y4" path="res://data/weapons/spear.tres" id="3_0f734"]
+[ext_resource type="Resource" uid="uid://bpd8myr56m6ii" path="res://data/weapons/bomb.tres" id="4_4oasm"]
+[ext_resource type="Resource" uid="uid://rjk033xie0rr" path="res://data/weapons/shuriken.tres" id="5_615ib"]
+[ext_resource type="Resource" uid="uid://xk6v8scldh64" path="res://data/weapons/torch.tres" id="6_mgfgn"]
+[ext_resource type="Resource" uid="uid://bvlke4qdyjp4" path="res://data/weapons/hack.tres" id="7_rln7w"]
+[ext_resource type="Resource" uid="uid://dt3ec8xqja0st" path="res://data/weapons/scroll.tres" id="8_piksg"]
+[ext_resource type="Resource" uid="uid://ccola2gu4cykp" path="res://data/weapons/parrot.tres" id="9_1ylpu"]
+[ext_resource type="Resource" uid="uid://dcc8h2fs4gvwj" path="res://data/weapons/bow.tres" id="10_vb3uv"]
+[ext_resource type="Resource" uid="uid://ce4hqe4x1w5bg" path="res://data/weapons/boulder.tres" id="11_10ktd"]
+[ext_resource type="Resource" uid="uid://c4ih0j6svhw0y" path="res://data/weapons/shotgun.tres" id="12_wh3ip"]
+
+[resource]
+script = ExtResource("1_0sjd4")
+weapons = Array[ExtResource("2_oxy0b")]([ExtResource("3_0f734"), ExtResource("4_4oasm"), ExtResource("5_615ib"), ExtResource("6_mgfgn"), ExtResource("7_rln7w"), ExtResource("8_piksg"), ExtResource("9_1ylpu"), ExtResource("10_vb3uv"), ExtResource("11_10ktd"), ExtResource("12_wh3ip")])
+metadata/_custom_type_script = "uid://d1qt0855vir83"

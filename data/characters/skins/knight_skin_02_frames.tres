@@ -1,0 +1,51 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cxyv1misc5yax"]
+
+[ext_resource type="Texture2D" uid="uid://e7o4npyn5hwf" path="res://assets/sprites/player/CaballeroSkin02.png" id="1_sj52n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sm2vl"]
+atlas = ExtResource("1_sj52n")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lv1fb"]
+atlas = ExtResource("1_sj52n")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40n3m"]
+atlas = ExtResource("1_sj52n")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvuoe"]
+atlas = ExtResource("1_sj52n")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42qya"]
+atlas = ExtResource("1_sj52n")
+region = Rect2(96, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sm2vl")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lv1fb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40n3m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvuoe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42qya")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

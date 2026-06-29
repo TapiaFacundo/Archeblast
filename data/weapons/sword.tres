@@ -6,9 +6,12 @@
 
 [resource]
 script = ExtResource("1_i8ry7")
+weapon_id = "sword"
 weapon_name = "Espada"
-description = "\"Yo tengo el poder\""
+description = "Espada de tamaño promedio"
 scene = ExtResource("1_ff0qn")
-upgrade_descriptions = Array[String](["+ velocidad ataque", "+45 daño", "+ tamaño arma", "EVOLUCIÓN", "+1 giro", "+70 daño\\n+ velocidad ataque", "+ tamaño arma\\n+1 giro"])
+upgrade_descriptions = Array[String](["Ataca más rápido", "+129% daño", "+tamaño espada", "EVOLUCIÓN\\nTajos extra por el campo", "+1 giro\\n+tamaño tajos", "+88% daño\\nAtaca más rápido\\n+cantidad tajos\\n+daño tajos", "+tamaño espada\\n+1 giro\\n+cantidad tajos\\n+daño tajos"])
 icon = ExtResource("1_6w4ud")
+is_starter = true
+archetype_id = "caballero"
 metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

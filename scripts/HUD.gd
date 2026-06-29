@@ -6,10 +6,10 @@ extends CanvasLayer
 
 func setup(max_health: int, max_xp: int) -> void:
 	var xp_bar = $XpBar
-	var heart_container = $HeartContainer
 	xp_bar.max_value = max_xp
 	xp_bar.value = 0
 	update_hearts(max_health, max_health)
+	$XpBar/LevelLabel.text = "Lvl 01"
 
 func update_hearts(current_health: int, max_health: int) -> void:
 	for child in $HeartContainer.get_children():
@@ -23,14 +23,17 @@ func update_hearts(current_health: int, max_health: int) -> void:
 		heart.custom_minimum_size = Vector2(32, 32)
 		$HeartContainer.add_child(heart)
 
-func update_xp(current_xp: int, max_xp: int) -> void:
+func update_xp(current_xp: int, max_xp: int, current_level: int) -> void:
 	$XpBar.max_value = max_xp
 	$XpBar.value = current_xp
+	$XpBar/LevelLabel.text = "Lvl %02d" % current_level
 
 var elapsed_time: float = 0.0
 
 func _process(delta: float) -> void:
 	elapsed_time += delta
-	var minutes = int(elapsed_time) / 60
-	var seconds = int(elapsed_time) % 60
+	var total_seconds = int(elapsed_time)
+	@warning_ignore("integer_division")
+	var minutes = total_seconds / 60
+	var seconds = total_seconds % 60
 	$TimeLabel.text = "%02d:%02d" % [minutes, seconds]

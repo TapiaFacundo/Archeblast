@@ -46,3 +46,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 func add_value(amount: int) -> void:
 	xp_value += amount
+
+func attract_to_player(p_player: Node2D) -> void:
+	player = p_player
+	moving_to_player = true

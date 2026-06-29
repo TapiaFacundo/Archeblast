@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://d2rgfxtnk8vdg"]
+
+[ext_resource type="Script" uid="uid://355e0xr2254j" path="res://scripts/Torch.gd" id="1_044ad"]
+[ext_resource type="Texture2D" uid="uid://bo8oggpja260t" path="res://assets/sprites/weapons/Antorcha.png" id="1_bmbh3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_044ad"]
+radius = 22.022715
+
+[node name="Torch" type="Node2D" unique_id=1732021919]
+script = ExtResource("1_044ad")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=639895087]
+
+[node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=1323262066]
+position = Vector2(-30, -55)
+texture = ExtResource("1_bmbh3")
+
+[node name="HitArea" type="Area2D" parent="Pivot" unique_id=1291336532]
+position = Vector2(0, -85)
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HitArea" unique_id=603270160]
+shape = SubResource("CircleShape2D_044ad")
+
+[node name="Timer" type="Timer" parent="." unique_id=982762057]
+wait_time = 2.0
+autostart = true

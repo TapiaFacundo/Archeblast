@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cn43txfbgxxc1"]
+
+[ext_resource type="Texture2D" uid="uid://h8huk2q3upmd" path="res://assets/sprites/weapons/Flecha.png" id="1_6yldt"]
+[ext_resource type="Script" uid="uid://c43x2qqk5ugk2" path="res://scripts/SignalArrow.gd" id="2_15ibg"]
+
+[node name="SignalArrow" type="Sprite2D" unique_id=850881016]
+rotation = -1.5707964
+texture = ExtResource("1_6yldt")
+script = ExtResource("2_15ibg")

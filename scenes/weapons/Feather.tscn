@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://t6yulf3xcxj3"]
+
+[ext_resource type="Script" uid="uid://cka3sdefmhlcx" path="res://scripts/Feather.gd" id="1_3wyi8"]
+[ext_resource type="Texture2D" uid="uid://k430hr8cwlge" path="res://assets/sprites/weapons/Pluma.png" id="1_crys4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3wyi8"]
+size = Vector2(23, 9)
+
+[node name="Feather" type="Area2D" unique_id=894649187]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_3wyi8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2048481309]
+texture = ExtResource("1_crys4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1701446131]
+position = Vector2(-0.5, 1.5)
+shape = SubResource("RectangleShape2D_3wyi8")

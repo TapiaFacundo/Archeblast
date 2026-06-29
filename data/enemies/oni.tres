@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://gjs5k3vg71h7" path="res://scripts/resources/EnemyData.gd" id="1_4vmu1"]
 [ext_resource type="Texture2D" uid="uid://bsubr3lqno54d" path="res://assets/sprites/enemies/Oni.png" id="2_fdn4c"]
-[ext_resource type="Resource" uid="uid://b3ji2oyhhfgkx" path="res://data/xp_gems/gem_red.tres" id="3_66f0l"]
+[ext_resource type="Resource" uid="uid://dcopokqhiou5n" path="res://data/xp_gems/gem_blue.tres" id="3_fdn4c"]
 
 [resource]
 script = ExtResource("1_4vmu1")
@@ -10,9 +10,9 @@ enemy_name = "Oni"
 max_health = 150.0
 speed = 50.0
 texture = ExtResource("2_fdn4c")
-xp_gem_data = ExtResource("3_66f0l")
+xp_gem_data = ExtResource("3_fdn4c")
 animation_speed = 0.6
 knockback_resistance = 0.6
-damage_radius = 16.0
-damage_height = 35.0
+body_width = 30.0
+body_height = 45.0
 metadata/_custom_type_script = "uid://gjs5k3vg71h7"

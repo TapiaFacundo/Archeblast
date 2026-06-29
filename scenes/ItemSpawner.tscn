@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://6js8ybf8yvt5"]
+
+[ext_resource type="Script" uid="uid://dahiuhre1bc7f" path="res://scripts/ItemSpawner.gd" id="1_4rqq8"]
+
+[node name="ItemSpawner" type="Node2D" unique_id=398898829]
+script = ExtResource("1_4rqq8")
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=333705292]
+wait_time = 90.0

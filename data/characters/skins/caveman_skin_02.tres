@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://67r4n83kkuc"]
+
+[ext_resource type="Resource" uid="uid://ce4hqe4x1w5bg" path="res://data/weapons/boulder.tres" id="1_ekk8k"]
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="1_eqa1g"]
+[ext_resource type="SpriteFrames" uid="uid://csxf03tg7ujgm" path="res://data/characters/skins/caveman_skin_02_frames.tres" id="3_ekk8k"]
+
+[resource]
+script = ExtResource("1_eqa1g")
+skin_id = "cavernicola_skin_2"
+character_name = "Picapiedra"
+max_health = 3
+speed = 150.0
+attack_speed = 1.2
+melee_damage = 1.1
+ranged_damage = 0.9
+initial_weapon = ExtResource("1_ekk8k")
+sprite_frames = ExtResource("3_ekk8k")
+price = 25
+metadata/_custom_type_script = "uid://dl4a60qiydx0l"

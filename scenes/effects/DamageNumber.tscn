@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bi5hsf4s55m57"]
+
+[ext_resource type="FontFile" uid="uid://c8quvoiqmww42" path="res://assets/fonts/SF Pixelate Bold.ttf" id="1_a6ngf"]
+[ext_resource type="Script" uid="uid://ry5utin7i2qk" path="res://scripts/DamageNumber.gd" id="1_vrpsj"]
+
+[node name="DamageNumber" type="Node2D" unique_id=1906591569]
+script = ExtResource("1_vrpsj")
+
+[node name="Label" type="Label" parent="." unique_id=1530117335]
+offset_right = 40.0
+offset_bottom = 16.0
+theme_override_fonts/font = ExtResource("1_a6ngf")

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://cro7dbxaqpfb4"]
+
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="1_g2gwb"]
+[ext_resource type="Resource" uid="uid://bvlke4qdyjp4" path="res://data/weapons/hack.tres" id="1_k7j0a"]
+[ext_resource type="SpriteFrames" uid="uid://bvr75m2qfqqgf" path="res://data/characters/skins/cyborg_skin_01_frames.tres" id="3_6somf"]
+
+[resource]
+script = ExtResource("1_g2gwb")
+skin_id = "cyborg_skin_1"
+character_name = "Poli-Bot"
+max_health = 5
+speed = 90.0
+damage = 1.4
+initial_weapon = ExtResource("1_k7j0a")
+sprite_frames = ExtResource("3_6somf")
+price = 20
+metadata/_custom_type_script = "uid://dl4a60qiydx0l"

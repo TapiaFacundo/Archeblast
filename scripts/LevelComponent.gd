@@ -15,7 +15,10 @@ func get_xp_needed() -> int:
 	return int(4 + pow(current_level, 1.85))
 
 func setup_weapons(p_available_weapons: Array) -> void:
-	available_weapons = p_available_weapons.duplicate()
+	available_weapons = []
+	for weapon in p_available_weapons:
+		if weapon.is_starter or SaveManager.is_weapon_unlocked(weapon.weapon_id):
+			available_weapons.append(weapon)
 
 func add_xp(amount: int) -> void:
 	current_xp += amount
@@ -24,7 +27,6 @@ func add_xp(amount: int) -> void:
 	while current_xp >= get_xp_needed():
 		current_xp -= get_xp_needed()
 		current_level += 1
-		print("Nivel actual: ", current_level)
 		level_up.emit(current_level)
 		var options = generate_options()
 		show_level_up_screen.emit(options)
@@ -77,14 +79,17 @@ func generate_options() -> Array:
 	while options.size() < 3:
 		options.append({})
 	
-	# Manejo de la carta de curación
-	# Manejo de la carta de curación
 	var everything_maxed = possible_options.is_empty()
 	
+	# Si todo está maxeado, la opción de Artefactos siempre aparece
+	if everything_maxed:
+		options[0] = make_artefactos_card()
+	
+	# Manejo de la carta de curación
 	if is_player_hurt():
 		if everything_maxed:
-			# Si no hay nada que ofrecer, la curación siempre aparece
-			options[0] = make_heal_card()
+			# La curación va en otra ranura distinta a los Artefactos
+			options[1] = make_heal_card()
 		elif randf() < 0.3:
 			# Buscar un espacio vacío primero
 			var empty_index = -1
@@ -102,6 +107,14 @@ func generate_options() -> Array:
 				options[replace_index] = make_heal_card()
 	
 	return options
+
+func make_artefactos_card() -> Dictionary:
+	return {
+		"type": "artefactos",
+		"weapon_name": "Artefactos",
+		"description": "Reclama 25 Artefactos",
+		"level": 0
+	}
 
 func make_heal_card() -> Dictionary:
 	return {

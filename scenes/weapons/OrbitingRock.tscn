@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ce25af3lp127o"]
+
+[ext_resource type="Script" uid="uid://bl5lrxde6lwck" path="res://scripts/OrbitingRock.gd" id="1_bhpmv"]
+[ext_resource type="Texture2D" uid="uid://crvjwogcdxblt" path="res://assets/sprites/weapons/Roca.png" id="2_q2rfr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nagg4"]
+radius = 14.56022
+
+[node name="OrbitingRock" type="Area2D" unique_id=1935075939]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_bhpmv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1403646221]
+texture = ExtResource("2_q2rfr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=188240138]
+shape = SubResource("CircleShape2D_nagg4")

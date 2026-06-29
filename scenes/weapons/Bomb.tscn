@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bbrfkfkrdbqgs"]
+
+[ext_resource type="Script" uid="uid://bcnr3xohnxpar" path="res://scripts/Bomb.gd" id="1_ukjo3"]
+[ext_resource type="Texture2D" uid="uid://3hjfri4r8k3d" path="res://assets/sprites/weapons/Bomba.png" id="1_wwp5n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukjo3"]
+atlas = ExtResource("1_wwp5n")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3lc3q"]
+atlas = ExtResource("1_wwp5n")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3c886"]
+atlas = ExtResource("1_wwp5n")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbw27"]
+atlas = ExtResource("1_wwp5n")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dr53k"]
+atlas = ExtResource("1_wwp5n")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8iq8p"]
+atlas = ExtResource("1_wwp5n")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jd5vu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukjo3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3lc3q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3c886")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbw27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dr53k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8iq8p")
+}],
+"loop": false,
+"name": &"fuse",
+"speed": 16.0
+}]
+
+[node name="Bomb" type="Node2D" unique_id=221335479]
+script = ExtResource("1_ukjo3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1724191158]
+position = Vector2(0, -4)
+sprite_frames = SubResource("SpriteFrames_jd5vu")
+animation = &"fuse"
+frame = 5
+frame_progress = 1.0

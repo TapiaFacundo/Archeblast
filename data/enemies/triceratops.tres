@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://gjs5k3vg71h7" path="res://scripts/resources/EnemyData.gd" id="1_yrfvx"]
 [ext_resource type="Texture2D" uid="uid://csmb8pohkd33r" path="res://assets/sprites/enemies/TriceratopsCarga.png" id="2_b466p"]
 [ext_resource type="Texture2D" uid="uid://bev3ugbhyydeh" path="res://assets/sprites/enemies/Triceratops.png" id="2_d2u1j"]
-[ext_resource type="Resource" uid="uid://b3ji2oyhhfgkx" path="res://data/xp_gems/gem_red.tres" id="3_b466p"]
+[ext_resource type="Resource" uid="uid://b3ji2oyhhfgkx" path="res://data/xp_gems/gem_purple.tres" id="3_b466p"]
 
 [resource]
 script = ExtResource("1_yrfvx")
@@ -15,6 +15,6 @@ xp_gem_data = ExtResource("3_b466p")
 animation_speed = 0.8
 shoot_texture = ExtResource("2_b466p")
 knockback_resistance = 0.4
-damage_radius = 10.0
-damage_height = 30.0
+body_width = 50.0
+body_height = 35.0
 metadata/_custom_type_script = "uid://gjs5k3vg71h7"

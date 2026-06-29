@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://54fqhfd2qb37"]
+
+[ext_resource type="Texture2D" uid="uid://7r7ge3b5i7ex" path="res://assets/sprites/weapons/Fuego.png" id="1_0ecxd"]
+[ext_resource type="Script" uid="uid://dklydki7l0s" path="res://scripts/FireZone.gd" id="1_a7ihh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7ihh"]
+atlas = ExtResource("1_0ecxd")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rwpj"]
+atlas = ExtResource("1_0ecxd")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lt3vm"]
+atlas = ExtResource("1_0ecxd")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47ops"]
+atlas = ExtResource("1_0ecxd")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdede"]
+atlas = ExtResource("1_0ecxd")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7b6b3"]
+atlas = ExtResource("1_0ecxd")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kkp4d"]
+atlas = ExtResource("1_0ecxd")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7v44k"]
+atlas = ExtResource("1_0ecxd")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p84c0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7ihh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rwpj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lt3vm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47ops")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wdede")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7b6b3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kkp4d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7v44k")
+}],
+"loop": true,
+"name": &"burn",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2rwpj"]
+radius = 8.0
+
+[node name="FireZone" type="Area2D" unique_id=1649107926]
+scale = Vector2(1.5, 1.5)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_a7ihh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=340822971]
+sprite_frames = SubResource("SpriteFrames_p84c0")
+animation = &"burn"
+frame_progress = 0.55850303
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1307917388]
+shape = SubResource("CircleShape2D_2rwpj")

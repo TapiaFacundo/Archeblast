@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cld3cwierac0d"]
+
+[ext_resource type="Script" uid="uid://1vm31n4ghtud" path="res://scripts/Bow.gd" id="1_qa88d"]
+[ext_resource type="Texture2D" uid="uid://b7wc3qjtyrfsw" path="res://assets/sprites/weapons/Arco.png" id="2_jh5kp"]
+[ext_resource type="Texture2D" uid="uid://bjyjrd4oyuydm" path="res://assets/sprites/weapons/ArcoFlecha.png" id="3_6w2ba"]
+[ext_resource type="Texture2D" uid="uid://b0fsp8wmrgjoo" path="res://assets/sprites/weapons/ArcoTensoFlecha.png" id="4_vdad8"]
+[ext_resource type="Texture2D" uid="uid://c8ifp87hpq61e" path="res://assets/sprites/weapons/ArcoTenso.png" id="5_oetpg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_go53i"]
+atlas = ExtResource("2_jh5kp")
+region = Rect2(0, 0, 90, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0ecr"]
+atlas = ExtResource("3_6w2ba")
+region = Rect2(0, 0, 90, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yyn8m"]
+atlas = ExtResource("4_vdad8")
+region = Rect2(0, 0, 90, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oj1om"]
+atlas = ExtResource("5_oetpg")
+region = Rect2(0, 0, 90, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lba2"]
+atlas = ExtResource("2_jh5kp")
+region = Rect2(0, 0, 90, 90)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nryak"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_go53i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0ecr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yyn8m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oj1om")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lba2")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 3.0
+}]
+
+[node name="Bow" type="Node2D" unique_id=161339387]
+script = ExtResource("1_qa88d")
+
+[node name="Timer" type="Timer" parent="." unique_id=1166405916]
+wait_time = 4.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1779234578]
+visible = false
+position = Vector2(0, -37)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_nryak")
+animation = &"shoot"

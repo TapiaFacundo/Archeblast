@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c7cqj14c5rnfd"]
+
+[ext_resource type="Texture2D" uid="uid://bxkibtn56dr54" path="res://assets/sprites/Corazon.png" id="1_q1jst"]
+[ext_resource type="Script" uid="uid://b312lhj7hs1i5" path="res://scripts/HealthDrop.gd" id="1_s565k"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s565k"]
+
+[node name="HealthDrop" type="Area2D" unique_id=990339315]
+collision_layer = 0
+script = ExtResource("1_s565k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=205771358]
+texture = ExtResource("1_q1jst")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=132669925]
+shape = SubResource("CircleShape2D_s565k")

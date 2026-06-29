@@ -1,0 +1,51 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bm5vqkuaobxt6"]
+
+[ext_resource type="Texture2D" uid="uid://vrmchxtp3uqr" path="res://assets/sprites/player/PirataSkin02.png" id="1_yhm3g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_038fm"]
+atlas = ExtResource("1_yhm3g")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uromd"]
+atlas = ExtResource("1_yhm3g")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vaa6"]
+atlas = ExtResource("1_yhm3g")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_okjkq"]
+atlas = ExtResource("1_yhm3g")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_my5yq"]
+atlas = ExtResource("1_yhm3g")
+region = Rect2(96, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_038fm")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uromd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vaa6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_okjkq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_my5yq")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

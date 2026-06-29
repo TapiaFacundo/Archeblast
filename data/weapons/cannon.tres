@@ -6,9 +6,13 @@
 
 [resource]
 script = ExtResource("1_scxv7")
+weapon_id = "cannon"
 weapon_name = "Cañon"
 description = "Nada lo detiene"
 scene = ExtResource("1_b64jp")
-upgrade_descriptions = Array[String](["+ velocidad ataque", "+50 daño", "+ tamaño bala", "EVOLUCIÓN", "+ empuje\\n+ tamaño bala", "+ velocidad ataque", "+100 daño"])
+upgrade_descriptions = Array[String](["Ataca más rápido", "+100% daño", "+tamaño bala", "EVOLUCIÓN\\nDispara con 2 cañones", "+empuje\\n+tamaño bala", "Ataca más rápido", "+67% daño\\nDispara con 4 cañones\\n+tamaño bala"])
 icon = ExtResource("1_ib6rg")
+weapon_type = "ranged"
+is_starter = true
+archetype_id = "pirata"
 metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

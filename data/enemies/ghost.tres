@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://cgah8wdhrk24d"]
+
+[ext_resource type="Script" uid="uid://gjs5k3vg71h7" path="res://scripts/resources/EnemyData.gd" id="1_lidie"]
+[ext_resource type="Texture2D" uid="uid://mydnu8dufc7x" path="res://assets/sprites/enemies/Fantasma.png" id="2_ng2jx"]
+[ext_resource type="Resource" uid="uid://bv183xl40v4c8" path="res://data/xp_gems/gem_yellow.tres" id="3_tbq63"]
+
+[resource]
+script = ExtResource("1_lidie")
+enemy_name = "Fantasma"
+max_health = 1.0
+speed = 80.0
+texture = ExtResource("2_ng2jx")
+xp_gem_data = ExtResource("3_tbq63")
+damage_radius = 12.0
+damage_height = 25.0
+spawn_group_size = 9
+metadata/_custom_type_script = "uid://gjs5k3vg71h7"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://bo5b1rr6n0opd"]
+
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="1_y1vbn"]
+[ext_resource type="Resource" uid="uid://c4ih0j6svhw0y" path="res://data/weapons/shotgun.tres" id="1_yok6d"]
+[ext_resource type="SpriteFrames" uid="uid://ctkq4nob0y1fu" path="res://data/characters/skins/cyborg_skin_02_frames.tres" id="3_t6124"]
+
+[resource]
+script = ExtResource("1_y1vbn")
+skin_id = "cyborg_skin_2"
+character_name = "T-420"
+max_health = 6
+speed = 120.0
+melee_damage = 0.5
+ranged_damage = 1.5
+initial_weapon = ExtResource("1_yok6d")
+sprite_frames = ExtResource("3_t6124")
+price = 25
+metadata/_custom_type_script = "uid://dl4a60qiydx0l"

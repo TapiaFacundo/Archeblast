@@ -1,24 +1,77 @@
 [gd_scene format=3 uid="uid://yg56jvgkswdr"]
 
 [ext_resource type="Script" uid="uid://0gbbun6uxs4c" path="res://scripts/GameOver.gd" id="1_kp3qx"]
+[ext_resource type="StyleBox" uid="uid://bx4dkt82i3dis" path="res://ui/green_button.tres" id="2_fb0mb"]
+[ext_resource type="FontFile" uid="uid://c8quvoiqmww42" path="res://assets/fonts/SF Pixelate Bold.ttf" id="2_o4wla"]
+[ext_resource type="StyleBox" uid="uid://yt6pbejpc8jl" path="res://ui/green_button_hover.tres" id="3_o4wla"]
+[ext_resource type="Texture2D" uid="uid://jjkokjnf3mnl" path="res://assets/sprites/ui/ArtefactosIcon.png" id="3_xgyu6"]
+[ext_resource type="StyleBox" uid="uid://boj5itka3rph1" path="res://ui/green_button_disabled.tres" id="4_xgyu6"]
+[ext_resource type="StyleBox" uid="uid://ss3f13fmxfrr" path="res://ui/red_button.tres" id="5_1q2vd"]
+[ext_resource type="StyleBox" uid="uid://ftwmscykfnjx" path="res://ui/red_button_hover.tres" id="6_sobie"]
 
 [node name="GameOver" type="CanvasLayer" unique_id=1214802212]
 process_mode = 3
 script = ExtResource("1_kp3qx")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1526680874]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.19607843, 0, 0, 0.54901963)
+
+[node name="GameOverLabel" type="Label" parent="." unique_id=238639596]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -83.0
-offset_top = -58.5
-offset_right = 83.0
-offset_bottom = 58.5
+offset_left = -78.0
+offset_top = -194.0
+offset_right = 78.0
+offset_bottom = -165.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_o4wla")
+theme_override_font_sizes/font_size = 30
+text = "PERDISTE"
+horizontal_alignment = 1
+
+[node name="KillsLabel" type="Label" parent="." unique_id=896282035]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -118.0
+offset_right = 20.0
+offset_bottom = -102.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1695445713]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -75.0
+offset_right = 20.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=51575721]
+layout_mode = 2
+texture = ExtResource("3_xgyu6")
+stretch_mode = 3
+
+[node name="ArtefactosLabel" type="Label" parent="HBoxContainer" unique_id=1263055949]
+layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1923987608]
 anchors_preset = 8
@@ -26,22 +79,26 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -100.0
+offset_top = -14.0
+offset_right = 100.0
+offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="GameOverLabel" type="Label" parent="VBoxContainer" unique_id=238639596]
-layout_mode = 2
-text = "PERDISTE"
-horizontal_alignment = 1
-
 [node name="RestartButton" type="Button" parent="VBoxContainer" unique_id=2146590942]
+custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
+theme_override_styles/normal = ExtResource("2_fb0mb")
+theme_override_styles/pressed = ExtResource("2_fb0mb")
+theme_override_styles/hover = ExtResource("3_o4wla")
+theme_override_styles/disabled = ExtResource("4_xgyu6")
 text = "REINICIAR"
 
 [node name="MenuButton" type="Button" parent="VBoxContainer" unique_id=698632638]
+custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
+theme_override_styles/normal = ExtResource("5_1q2vd")
+theme_override_styles/pressed = ExtResource("5_1q2vd")
+theme_override_styles/hover = ExtResource("6_sobie")
 text = "Volver al menu"

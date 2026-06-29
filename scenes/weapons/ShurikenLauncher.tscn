@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://du1ptc0af73x1"]
+
+[ext_resource type="Script" uid="uid://crc8tppgdeq7o" path="res://scripts/ShurikenLauncher.gd" id="1_xyfvs"]
+
+[node name="ShurikenLauncher" type="Node2D" unique_id=1546155250]
+script = ExtResource("1_xyfvs")
+
+[node name="Timer" type="Timer" parent="." unique_id=1859674043]
+wait_time = 1.5
+autostart = true

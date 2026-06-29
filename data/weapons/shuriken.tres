@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://rjk033xie0rr"]
+
+[ext_resource type="Texture2D" uid="uid://dnn3f67xpb1g" path="res://assets/sprites/ui/ShurikenIcon.png" id="1_ae2uw"]
+[ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="1_k5pb6"]
+[ext_resource type="PackedScene" uid="uid://du1ptc0af73x1" path="res://scenes/weapons/ShurikenLauncher.tscn" id="2_vmsmr"]
+
+[resource]
+script = ExtResource("1_k5pb6")
+weapon_id = "shuriken"
+weapon_name = "Shuriken"
+description = "Justo como en Naruto"
+scene = ExtResource("2_vmsmr")
+upgrade_descriptions = Array[String](["Ataca más rápido", "+100% daño\\n+probabilidad crítico", "Ataca más rápido", "EVOLUCIÓN\\nRebota entre enemigos", "+67% daño\\nAtaca más rápido\\n+probabilidad crítico", "+cantidad rebotes\\n+velocidad shuriken", "+50% daño\\n+cantidad rebotes\\n+probabilidad crítico"])
+icon = ExtResource("1_ae2uw")
+weapon_type = "ranged"
+price = 275
+archetype_id = "ninja"
+metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

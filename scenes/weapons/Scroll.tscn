@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bso16jernkmcy"]
+
+[ext_resource type="Script" uid="uid://b7r7ja1jvftwg" path="res://scripts/Scroll.gd" id="1_fw33j"]
+
+[node name="Scroll" type="Node2D" unique_id=1481154393]
+script = ExtResource("1_fw33j")
+
+[node name="ShootCooldown" type="Timer" parent="." unique_id=1547769373]
+one_shot = true
+
+[node name="RayDuration" type="Timer" parent="." unique_id=435574636]
+one_shot = true

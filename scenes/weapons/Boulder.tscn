@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://od36ikwy57ag"]
+
+[ext_resource type="Script" uid="uid://bgjjuv80ijg2w" path="res://scripts/Boulder.gd" id="1_r0lui"]
+
+[node name="Boulder" type="Node2D" unique_id=1947081237]
+script = ExtResource("1_r0lui")
+
+[node name="Timer" type="Timer" parent="." unique_id=814338121]

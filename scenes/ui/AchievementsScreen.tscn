@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://caj6gh85skwes"]
+
+[ext_resource type="Script" uid="uid://cqxfruc8urpg8" path="res://scripts/AchievementsScreen.gd" id="1_p76ks"]
+[ext_resource type="FontFile" uid="uid://c8quvoiqmww42" path="res://assets/fonts/SF Pixelate Bold.ttf" id="2_a3c0e"]
+[ext_resource type="StyleBox" uid="uid://ss3f13fmxfrr" path="res://ui/red_button.tres" id="2_ewypi"]
+[ext_resource type="StyleBox" uid="uid://ftwmscykfnjx" path="res://ui/red_button_hover.tres" id="3_a3c0e"]
+
+[node name="AchievementsScreen" type="Control" unique_id=354776748]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p76ks")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1653854167]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -480.0
+offset_top = -270.0
+offset_right = 480.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0.19607843, 1)
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1630315351]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -34.0
+offset_top = 90.0
+offset_right = 34.0
+offset_bottom = 106.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_a3c0e")
+theme_override_font_sizes/font_size = 26
+text = "LOGROS"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=426498688]
+custom_minimum_size = Vector2(800, 300)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=322943120]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="." unique_id=476889619]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -57.0
+offset_right = 50.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/normal = ExtResource("2_ewypi")
+theme_override_styles/pressed = ExtResource("2_ewypi")
+theme_override_styles/hover = ExtResource("3_a3c0e")
+text = "Volver"

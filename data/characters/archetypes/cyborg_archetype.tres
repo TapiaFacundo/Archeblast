@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CharacterArchetype" format=3 uid="uid://bviulf5l2le13"]
+
+[ext_resource type="Script" uid="uid://cu88avkk3r3hi" path="res://scripts/resources/CharacterArchetype.gd" id="1_xmx7l"]
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="2_wkxcn"]
+[ext_resource type="Resource" uid="uid://dsm8h381s55bu" path="res://data/characters/cyborg.tres" id="3_2g2qe"]
+[ext_resource type="Resource" uid="uid://cro7dbxaqpfb4" path="res://data/characters/skins/cyborg_skin_01.tres" id="4_5tswm"]
+[ext_resource type="Resource" uid="uid://bo5b1rr6n0opd" path="res://data/characters/skins/cyborg_skin_02.tres" id="5_46qb4"]
+
+[resource]
+script = ExtResource("1_xmx7l")
+archetype_id = "cyborg"
+archetype_name = "Cyborg"
+variants = Array[ExtResource("2_wkxcn")]([ExtResource("3_2g2qe"), ExtResource("4_5tswm"), ExtResource("5_46qb4")])
+metadata/_custom_type_script = "uid://cu88avkk3r3hi"

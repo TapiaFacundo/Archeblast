@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://drx2pipfrf8hw"]
+
+[ext_resource type="Script" uid="uid://wkym5pvlfigs" path="res://scripts/Magnet.gd" id="1_04dop"]
+[ext_resource type="Texture2D" uid="uid://dh4s4pv8ywftx" path="res://assets/sprites/ui/iman.png" id="2_i85pl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hm0qy"]
+
+[node name="Magnet" type="Area2D" unique_id=1656551480]
+script = ExtResource("1_04dop")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1365117474]
+texture = ExtResource("2_i85pl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=925549490]
+shape = SubResource("CircleShape2D_hm0qy")

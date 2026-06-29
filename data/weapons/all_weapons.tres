@@ -7,8 +7,18 @@
 [ext_resource type="Resource" uid="uid://ixu60shisb1h" path="res://data/weapons/laser.tres" id="5_ywgrl"]
 [ext_resource type="Resource" uid="uid://c58x7ynvgsra0" path="res://data/weapons/club.tres" id="6_bl316"]
 [ext_resource type="Resource" uid="uid://bbgsjfhw1u7ir" path="res://data/weapons/katana.tres" id="7_abfd0"]
+[ext_resource type="Resource" uid="uid://xk6v8scldh64" path="res://data/weapons/torch.tres" id="8_n75ep"]
+[ext_resource type="Resource" uid="uid://bpd8myr56m6ii" path="res://data/weapons/bomb.tres" id="9_cudlv"]
+[ext_resource type="Resource" uid="uid://rjk033xie0rr" path="res://data/weapons/shuriken.tres" id="10_tpuah"]
+[ext_resource type="Resource" uid="uid://clf2ue8u1c1y4" path="res://data/weapons/spear.tres" id="11_8l03r"]
+[ext_resource type="Resource" uid="uid://bvlke4qdyjp4" path="res://data/weapons/hack.tres" id="12_1ow5p"]
+[ext_resource type="Resource" uid="uid://c4ih0j6svhw0y" path="res://data/weapons/shotgun.tres" id="13_f57ds"]
+[ext_resource type="Resource" uid="uid://dt3ec8xqja0st" path="res://data/weapons/scroll.tres" id="14_0pno6"]
+[ext_resource type="Resource" uid="uid://dcc8h2fs4gvwj" path="res://data/weapons/bow.tres" id="15_t7l1w"]
+[ext_resource type="Resource" uid="uid://ce4hqe4x1w5bg" path="res://data/weapons/boulder.tres" id="16_ccxs8"]
+[ext_resource type="Resource" uid="uid://ccola2gu4cykp" path="res://data/weapons/parrot.tres" id="17_05tsw"]
 
 [resource]
 script = ExtResource("1_3ji1v")
-weapons = Array[ExtResource("2_ll7mo")]([ExtResource("3_ll7mo"), ExtResource("4_23pn5"), ExtResource("5_ywgrl"), ExtResource("6_bl316"), ExtResource("7_abfd0")])
+weapons = Array[ExtResource("2_ll7mo")]([ExtResource("4_23pn5"), ExtResource("3_ll7mo"), ExtResource("7_abfd0"), ExtResource("6_bl316"), ExtResource("5_ywgrl"), ExtResource("11_8l03r"), ExtResource("9_cudlv"), ExtResource("10_tpuah"), ExtResource("8_n75ep"), ExtResource("12_1ow5p"), ExtResource("14_0pno6"), ExtResource("17_05tsw"), ExtResource("15_t7l1w"), ExtResource("16_ccxs8"), ExtResource("13_f57ds")])
 metadata/_custom_type_script = "uid://d1qt0855vir83"

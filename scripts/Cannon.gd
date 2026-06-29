@@ -22,13 +22,27 @@ var knockback_force: float = 460.0
 var ball_size: float = 1.7
 var ready_to_attack: bool = false
 var active_cannons: int = 1
+var damage_multiplier: float = 1.0
+var attack_speed: float = 1.0
+var base_wait_time: float = 0.0
 
 func setup(p_player: Node2D) -> void:
 	player = p_player
+	base_wait_time = timer.wait_time
 	timer.timeout.connect(_on_timer_timeout)
 	update_cannon_visibility()
 
-func _process(delta: float) -> void:
+func apply_damage_multiplier(mult: float) -> void:
+	damage_multiplier = mult
+
+func apply_attack_speed(speed: float) -> void:
+	attack_speed = speed
+	update_timer()
+
+func update_timer() -> void:
+	timer.wait_time = base_wait_time / attack_speed
+
+func _process(_delta: float) -> void:
 	if ready_to_attack:
 		var target = get_random_enemy()
 		if target != null:
@@ -80,7 +94,7 @@ func fire_from_cannon(cannon: Node2D) -> void:
 	var direction = (muzzle.global_position - cannon.global_position).normalized()
 	
 	var ball = CANNON_BALL_SCENE.instantiate()
-	ball.setup(direction, damage, knockback_force, ball_size)
+	ball.setup(direction, damage * damage_multiplier, knockback_force, ball_size)
 	get_tree().current_scene.add_child(ball)
 	ball.global_position = muzzle.global_position
 	muzzle_particles.emitting = true
@@ -97,7 +111,8 @@ func upgrade() -> void:
 	current_level += 1
 	match current_level:
 		2:
-			timer.wait_time = max(timer.wait_time - 0.2, 0.3)
+			base_wait_time = max(base_wait_time - 0.2, 1.0)
+			update_timer()
 		3:
 			damage += 75
 		4:
@@ -109,8 +124,10 @@ func upgrade() -> void:
 			knockback_force += 800.0
 			ball_size += 0.4
 		7:
-			timer.wait_time = max(timer.wait_time - 0.4, 0.3)
+			base_wait_time = max(base_wait_time - 0.4, 1.0)
+			update_timer()
 		8:
 			damage += 100.0
 			active_cannons = 4
 			update_cannon_visibility()
+			ball_size += 0.4

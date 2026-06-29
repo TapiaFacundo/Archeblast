@@ -17,6 +17,12 @@ func setup(p_data: Dictionary) -> void:
 		$VBoxContainer/HealIcon.visible = true
 		$VBoxContainer/WeaponIcon.visible = false
 		$VBoxContainer/WeaponName.add_theme_color_override("font_color", Color(0.3, 1.0, 0.3))
+	elif p_data.type == "artefactos":
+		$VBoxContainer/WeaponLevel.visible = false
+		$VBoxContainer/HealIcon.visible = false
+		$VBoxContainer/WeaponIcon.visible = false
+		$VBoxContainer/ArtefactoIcon.visible = true
+		$VBoxContainer/WeaponName.add_theme_color_override("font_color", Color(0.4, 0.7, 1.0))
 	else:
 		$VBoxContainer/WeaponLevel.visible = true
 		$VBoxContainer/HealIcon.visible = false
@@ -24,7 +30,7 @@ func setup(p_data: Dictionary) -> void:
 		$VBoxContainer/WeaponIcon.texture = p_data.icon
 		$VBoxContainer/WeaponLevel.text = "Nivel " + str(p_data.level)
 		$VBoxContainer/WeaponName.add_theme_color_override("font_color", Color.WHITE)
-
+	
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:

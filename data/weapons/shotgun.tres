@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://c4ih0j6svhw0y"]
+
+[ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="1_euj80"]
+[ext_resource type="Texture2D" uid="uid://b67284ex1bo3a" path="res://assets/sprites/ui/ShotgunIcon.png" id="1_yhlrr"]
+[ext_resource type="PackedScene" uid="uid://ddobnv8s4c3kq" path="res://scenes/weapons/Shotgun.tscn" id="2_whh7f"]
+
+[resource]
+script = ExtResource("1_euj80")
+weapon_id = "shotgun"
+weapon_name = "Escopeta"
+description = "Hasta la vista baby"
+scene = ExtResource("2_whh7f")
+upgrade_descriptions = Array[String](["+50% daño\\n+cantidad balas", "Ataca más rápido\\n+alcance", "+33% daño\\n+cantidad balas", "EVOLUCIÓN\\nCada cierto tiempo entra en frenesí", "Ataca más rápido\\n+alcance", "+50% daño\\n+cantidad balas\\nFrenesí más seguido", "+33% daño\\n+alcance\\nAtaca más rápido\\nFrenesí más largo"])
+icon = ExtResource("1_yhlrr")
+weapon_type = "ranged"
+price = 2250
+archetype_id = "cyborg"
+metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

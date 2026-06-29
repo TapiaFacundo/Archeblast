@@ -7,6 +7,13 @@ func _ready() -> void:
 	$VBoxContainer/MenuButton.pressed.connect(_on_menu_pressed)
 
 func show_game_over() -> void:
+	var kills = GameManager.enemies_killed
+	var artefactos_ganados = int(kills * 0.25)
+	SaveManager.add_artefactos(artefactos_ganados)
+	
+	$KillsLabel.text = "Enemigos derrotados: %d" % kills
+	$HBoxContainer/ArtefactosLabel.text = "Artefactos ganados: %d" % artefactos_ganados
+	
 	get_tree().paused = true
 	visible = true
 

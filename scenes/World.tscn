@@ -20,17 +20,23 @@
 [ext_resource type="Resource" uid="uid://dwotv1bshmthb" path="res://data/enemies/giant_octopus.tres" id="9_dwmkc"]
 [ext_resource type="PackedScene" uid="uid://cta3e2f1x77g0" path="res://scenes/enemies/ShooterEnemy.tscn" id="9_i4b1j"]
 [ext_resource type="Resource" uid="uid://m1kl64e22f3q" path="res://data/enemies/marine.tres" id="10_30fn3"]
+[ext_resource type="Resource" uid="uid://c6d3auin1fxcn" path="res://data/enemies/rat.tres" id="10_ngql4"]
 [ext_resource type="Resource" uid="uid://d06xedddr3bjk" path="res://data/enemies/drone.tres" id="10_rm3lh"]
 [ext_resource type="PackedScene" uid="uid://ddc6hdsr3gciw" path="res://scenes/enemies/ChargerEnemy.tscn" id="11_jgbtq"]
 [ext_resource type="PackedScene" uid="uid://bkyeluw0p51jj" path="res://scenes/ui/VirtualJoystick.tscn" id="14_i4b1j"]
 [ext_resource type="Resource" uid="uid://cxdb28fnblisf" path="res://data/enemies/dodo.tres" id="18_yncth"]
+[ext_resource type="Resource" uid="uid://bvdmvokg4hg8u" path="res://data/enemies/bee.tres" id="19_b64vv"]
 [ext_resource type="Resource" uid="uid://dn4e624dsflvt" path="res://data/enemies/velocirraptor.tres" id="19_jgbtq"]
 [ext_resource type="Resource" uid="uid://dfd4vxgy4klpy" path="res://data/enemies/triceratops.tres" id="20_4q8dg"]
 [ext_resource type="Resource" uid="uid://c1esa8h1watbl" path="res://data/enemies/oni.tres" id="20_yncth"]
 [ext_resource type="Resource" uid="uid://cqyj4cxmyti4y" path="res://data/enemies/tengu.tres" id="21_jgbtq"]
 [ext_resource type="Resource" uid="uid://dctgw36ul6l1p" path="res://data/enemies/samurai.tres" id="22_4q8dg"]
+[ext_resource type="Resource" uid="uid://cgah8wdhrk24d" path="res://data/enemies/ghost.tres" id="23_agajo"]
 [ext_resource type="Resource" uid="uid://cpa62a614e7k0" path="res://data/enemies/medieval_skeleton.tres" id="23_aqlsr"]
 [ext_resource type="Resource" uid="uid://bqak0mox5yg72" path="res://data/enemies/jousting_knight.tres" id="27_128ka"]
+[ext_resource type="PackedScene" uid="uid://6js8ybf8yvt5" path="res://scenes/ItemSpawner.tscn" id="31_x70b3"]
+[ext_resource type="PackedScene" uid="uid://bk23eweq6a8di" path="res://scenes/ui/PauseScreen.tscn" id="34_2pad8"]
+[ext_resource type="PackedScene" uid="uid://baufi52si7hpy" path="res://scenes/ui/SettingsPanel.tscn" id="36_e4yt5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pdh0q"]
 texture = ExtResource("2_ygioq")
@@ -60,21 +66,27 @@ sources/0 = SubResource("TileSetAtlasSource_pdh0q")
 script = ExtResource("5_h1bdy")
 enemy_scene = ExtResource("4_0uv0p")
 enemy_data = ExtResource("7_44lqw")
-spawn_weight = 10.0
+spawn_weight = 8.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_pxjxx"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("10_ngql4")
+spawn_weight = 2.0
 metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 
 [sub_resource type="Resource" id="Resource_c0d7e"]
 script = ExtResource("6_nrtoj")
 phase_name = "Tutorial"
-spawn_frequency = 1.5
-spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_i4b1j")])
+spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_i4b1j"), SubResource("Resource_pxjxx")])
 metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
 
 [sub_resource type="Resource" id="Resource_o1tcx"]
 script = ExtResource("5_h1bdy")
 enemy_scene = ExtResource("4_0uv0p")
 enemy_data = ExtResource("7_44lqw")
-spawn_weight = 8.0
+spawn_weight = 7.0
 metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 
 [sub_resource type="Resource" id="Resource_rpuxp"]
@@ -84,11 +96,16 @@ enemy_data = ExtResource("9_dwmkc")
 spawn_weight = 2.0
 metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 
+[sub_resource type="Resource" id="Resource_8flc3"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("10_ngql4")
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
 [sub_resource type="Resource" id="Resource_nthub"]
 script = ExtResource("6_nrtoj")
 phase_name = "Tanques"
-spawn_frequency = 2.0
-spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_o1tcx"), SubResource("Resource_rpuxp")])
+spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_o1tcx"), SubResource("Resource_rpuxp"), SubResource("Resource_8flc3")])
 metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
 
 [sub_resource type="Resource" id="Resource_44lqw"]
@@ -114,7 +131,6 @@ metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 [sub_resource type="Resource" id="Resource_30fn3"]
 script = ExtResource("6_nrtoj")
 phase_name = "Pico Pirata"
-spawn_frequency = 2.5
 spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_44lqw"), SubResource("Resource_dwmkc"), SubResource("Resource_dgldv")])
 metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
 
@@ -134,7 +150,6 @@ metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 [sub_resource type="Resource" id="Resource_yncth"]
 script = ExtResource("6_nrtoj")
 phase_name = "Respiro Cyborg"
-spawn_frequency = 3.0
 spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_rm3lh")])
 metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
 
@@ -155,7 +170,6 @@ metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 [sub_resource type="Resource" id="Resource_4q8dg"]
 script = ExtResource("6_nrtoj")
 phase_name = "Tiradores Cyborg"
-spawn_frequency = 3.5
 spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_lawxi"), SubResource("Resource_uni40")])
 metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
 
@@ -182,7 +196,6 @@ metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 [sub_resource type="Resource" id="Resource_agajo"]
 script = ExtResource("6_nrtoj")
 phase_name = "Tanques Cyborg"
-spawn_frequency = 4.0
 spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_n2fr6"), SubResource("Resource_128ka"), SubResource("Resource_ngql4")])
 metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
 
@@ -196,49 +209,58 @@ metadata/_custom_type_script = "uid://dt3bri3eglxji"
 script = ExtResource("5_h1bdy")
 enemy_scene = ExtResource("4_0uv0p")
 enemy_data = ExtResource("18_yncth")
-spawn_weight = 9.0
+spawn_weight = 8.0
 metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 
 [sub_resource type="Resource" id="Resource_e4yt5"]
 script = ExtResource("5_h1bdy")
 enemy_scene = ExtResource("4_0uv0p")
 enemy_data = ExtResource("19_jgbtq")
-unlock_time = 30.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_fabud"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("19_b64vv")
 metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 
 [sub_resource type="Resource" id="Resource_5w2bu"]
 script = ExtResource("6_nrtoj")
 phase_name = "Respiro Cavernícola"
-spawn_frequency = 4.5
-spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_2pad8"), SubResource("Resource_e4yt5")])
+spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_2pad8"), SubResource("Resource_e4yt5"), SubResource("Resource_fabud")])
 metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
 
 [sub_resource type="Resource" id="Resource_1bdwf"]
 script = ExtResource("5_h1bdy")
 enemy_scene = ExtResource("4_0uv0p")
 enemy_data = ExtResource("18_yncth")
-spawn_weight = 6.0
+spawn_weight = 7.0
 metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 
 [sub_resource type="Resource" id="Resource_1w2qq"]
 script = ExtResource("5_h1bdy")
 enemy_scene = ExtResource("4_0uv0p")
 enemy_data = ExtResource("19_jgbtq")
-spawn_weight = 3.0
+spawn_weight = 4.0
 metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 
 [sub_resource type="Resource" id="Resource_yd118"]
 script = ExtResource("5_h1bdy")
 enemy_scene = ExtResource("11_jgbtq")
 enemy_data = ExtResource("20_4q8dg")
-unlock_time = 30.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_35eww"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("19_b64vv")
+spawn_weight = 3.0
 metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 
 [sub_resource type="Resource" id="Resource_lffjk"]
 script = ExtResource("6_nrtoj")
 phase_name = "Embestidores Cavernícola"
-spawn_frequency = 5.0
-spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_1bdwf"), SubResource("Resource_1w2qq"), SubResource("Resource_yd118")])
+spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_1bdwf"), SubResource("Resource_1w2qq"), SubResource("Resource_yd118"), SubResource("Resource_35eww")])
 metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
 
 [sub_resource type="Resource" id="Resource_cgwb4"]
@@ -265,7 +287,6 @@ metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 [sub_resource type="Resource" id="Resource_302v5"]
 script = ExtResource("6_nrtoj")
 phase_name = "Caos Cavernícola"
-spawn_frequency = 5.5
 spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_cgwb4"), SubResource("Resource_tx6do"), SubResource("Resource_jot8m")])
 metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
 
@@ -279,14 +300,20 @@ metadata/_custom_type_script = "uid://dt3bri3eglxji"
 script = ExtResource("5_h1bdy")
 enemy_scene = ExtResource("4_0uv0p")
 enemy_data = ExtResource("20_yncth")
-spawn_weight = 10.0
+spawn_weight = 7.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_kwv3u"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("23_agajo")
+spawn_weight = 3.0
 metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 
 [sub_resource type="Resource" id="Resource_im3ha"]
 script = ExtResource("6_nrtoj")
 phase_name = "Respiro Ninja"
-spawn_frequency = 6.0
-spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_pd53d")])
+spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_pd53d"), SubResource("Resource_kwv3u")])
 metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
 
 [sub_resource type="Resource" id="Resource_hj2kc"]
@@ -300,29 +327,33 @@ metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 script = ExtResource("5_h1bdy")
 enemy_scene = ExtResource("9_i4b1j")
 enemy_data = ExtResource("21_jgbtq")
-spawn_weight = 4.0
+spawn_weight = 3.0
 metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 
 [sub_resource type="Resource" id="Resource_xvv58"]
 script = ExtResource("5_h1bdy")
 enemy_scene = ExtResource("11_jgbtq")
 enemy_data = ExtResource("22_4q8dg")
-unlock_time = 20.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_42duy"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("23_agajo")
 spawn_weight = 2.0
 metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 
 [sub_resource type="Resource" id="Resource_g2tcq"]
 script = ExtResource("6_nrtoj")
 phase_name = "Especialistas Ninja"
-spawn_frequency = 6.5
-spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_hj2kc"), SubResource("Resource_gfld8"), SubResource("Resource_xvv58")])
+spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_hj2kc"), SubResource("Resource_gfld8"), SubResource("Resource_xvv58"), SubResource("Resource_42duy")])
 metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
 
 [sub_resource type="Resource" id="Resource_duuap"]
 script = ExtResource("5_h1bdy")
 enemy_scene = ExtResource("4_0uv0p")
 enemy_data = ExtResource("20_yncth")
-spawn_weight = 3.0
+spawn_weight = 2.0
 metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 
 [sub_resource type="Resource" id="Resource_e5gcb"]
@@ -339,11 +370,16 @@ enemy_data = ExtResource("22_4q8dg")
 spawn_weight = 4.0
 metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 
+[sub_resource type="Resource" id="Resource_83q2o"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("23_agajo")
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
 [sub_resource type="Resource" id="Resource_bn2ao"]
 script = ExtResource("6_nrtoj")
 phase_name = "Pico Ninja"
-spawn_frequency = 7.0
-spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_duuap"), SubResource("Resource_e5gcb"), SubResource("Resource_2gc35")])
+spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_duuap"), SubResource("Resource_e5gcb"), SubResource("Resource_2gc35"), SubResource("Resource_83q2o")])
 metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
 
 [sub_resource type="Resource" id="Resource_6fpx2"]
@@ -376,7 +412,6 @@ metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 [sub_resource type="Resource" id="Resource_d3jq0"]
 script = ExtResource("6_nrtoj")
 phase_name = "Combinación Caballero"
-spawn_frequency = 7.5
 spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_madpr"), SubResource("Resource_004xm"), SubResource("Resource_1q6f7")])
 metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
 
@@ -404,7 +439,6 @@ metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 [sub_resource type="Resource" id="Resource_pj78u"]
 script = ExtResource("6_nrtoj")
 phase_name = "Amenazas Caballero"
-spawn_frequency = 8.0
 spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_3bo0u"), SubResource("Resource_ovuqc"), SubResource("Resource_7lmes")])
 metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
 
@@ -446,7 +480,6 @@ metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
 [sub_resource type="Resource" id="Resource_wlxyt"]
 script = ExtResource("6_nrtoj")
 phase_name = "Caos Total"
-spawn_frequency = 8.5
 spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_m0nh4"), SubResource("Resource_o1gg4"), SubResource("Resource_21lio"), SubResource("Resource_q0w1w"), SubResource("Resource_3eqwx")])
 metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
 
@@ -454,6 +487,156 @@ metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
 script = ExtResource("5_nthub")
 faction_name = "Caballero"
 phases = Array[ExtResource("6_nrtoj")]([SubResource("Resource_d3jq0"), SubResource("Resource_pj78u"), SubResource("Resource_wlxyt")])
+metadata/_custom_type_script = "uid://dt3bri3eglxji"
+
+[sub_resource type="Resource" id="Resource_l64wy"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("7_44lqw")
+spawn_weight = 4.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_vbt2g"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("7_30fn3")
+spawn_weight = 4.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_nrjd4"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("18_yncth")
+spawn_weight = 4.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_uybca"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("23_aqlsr")
+spawn_weight = 4.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_m4l42"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("10_ngql4")
+spawn_weight = 3.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_85xta"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("19_b64vv")
+spawn_weight = 3.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_w0et0"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("23_agajo")
+spawn_weight = 3.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_5xeb2"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("9_dwmkc")
+spawn_weight = 3.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_3m48t"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("9_dgldv")
+spawn_weight = 3.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_11qg2"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("20_yncth")
+spawn_weight = 3.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_jwtnp"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("8_7c4bj")
+spawn_weight = 3.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_nbxrf"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("19_jgbtq")
+spawn_weight = 3.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_umuh1"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("4_0uv0p")
+enemy_data = ExtResource("5_b3faq")
+spawn_weight = 3.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_0kymm"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("9_i4b1j")
+enemy_data = ExtResource("10_30fn3")
+spawn_weight = 2.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_4u6ah"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("9_i4b1j")
+enemy_data = ExtResource("10_rm3lh")
+spawn_weight = 2.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_pabtx"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("9_i4b1j")
+enemy_data = ExtResource("21_jgbtq")
+spawn_weight = 2.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_4aoer"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("9_i4b1j")
+enemy_data = ExtResource("8_nrtoj")
+spawn_weight = 2.0
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_outiv"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("11_jgbtq")
+enemy_data = ExtResource("20_4q8dg")
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_tw1pn"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("11_jgbtq")
+enemy_data = ExtResource("22_4q8dg")
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_rs423"]
+script = ExtResource("5_h1bdy")
+enemy_scene = ExtResource("11_jgbtq")
+enemy_data = ExtResource("27_128ka")
+metadata/_custom_type_script = "uid://d2qkb8tnpahhi"
+
+[sub_resource type="Resource" id="Resource_iw3sw"]
+script = ExtResource("6_nrtoj")
+phase_name = "SOBREVIVE"
+duration = 9999.0
+spawn_entries = Array[ExtResource("5_h1bdy")]([SubResource("Resource_l64wy"), SubResource("Resource_vbt2g"), SubResource("Resource_nrjd4"), SubResource("Resource_uybca"), SubResource("Resource_m4l42"), SubResource("Resource_85xta"), SubResource("Resource_w0et0"), SubResource("Resource_5xeb2"), SubResource("Resource_3m48t"), SubResource("Resource_11qg2"), SubResource("Resource_jwtnp"), SubResource("Resource_nbxrf"), SubResource("Resource_umuh1"), SubResource("Resource_0kymm"), SubResource("Resource_4u6ah"), SubResource("Resource_pabtx"), SubResource("Resource_4aoer"), SubResource("Resource_outiv"), SubResource("Resource_tw1pn"), SubResource("Resource_rs423")])
+metadata/_custom_type_script = "uid://bpj0vxbf7t05u"
+
+[sub_resource type="Resource" id="Resource_hjr30"]
+script = ExtResource("5_nthub")
+faction_name = "CAOS"
+phases = Array[ExtResource("6_nrtoj")]([SubResource("Resource_iw3sw")])
 metadata/_custom_type_script = "uid://dt3bri3eglxji"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b3faq"]
@@ -483,13 +666,17 @@ position = Vector2(1223, 652)
 
 [node name="EnemySpawner" type="Node2D" parent="." unique_id=1417862787]
 script = ExtResource("3_hlk0d")
-factions = Array[ExtResource("5_nthub")]([SubResource("Resource_jgbtq"), SubResource("Resource_b64vv"), SubResource("Resource_x70b3"), SubResource("Resource_6fpx2"), SubResource("Resource_aqlsr")])
+factions = Array[ExtResource("5_nthub")]([SubResource("Resource_jgbtq"), SubResource("Resource_b64vv"), SubResource("Resource_x70b3"), SubResource("Resource_6fpx2"), SubResource("Resource_aqlsr"), SubResource("Resource_hjr30")])
+
+[node name="ItemSpawner" parent="." unique_id=398898829 instance=ExtResource("31_x70b3")]
 
 [node name="HUD" parent="." unique_id=2005467770 instance=ExtResource("6_hlk0d")]
 
 [node name="LevelUpScreen" parent="." unique_id=1153766845 instance=ExtResource("7_0uv0p")]
 
 [node name="GameOver" parent="." unique_id=1214802212 instance=ExtResource("8_b3faq")]
+
+[node name="PauseScreen" parent="." unique_id=2023298392 instance=ExtResource("34_2pad8")]
 
 [node name="MapLimits" type="StaticBody2D" parent="." unique_id=2031518075]
 collision_mask = 0
@@ -511,3 +698,5 @@ position = Vector2(2410, 600)
 shape = SubResource("RectangleShape2D_h1bdy")
 
 [node name="VirtualJoystick" parent="." unique_id=1431738447 instance=ExtResource("14_i4b1j")]
+
+[node name="SettingsPanel" parent="." unique_id=1827854874 instance=ExtResource("36_e4yt5")]

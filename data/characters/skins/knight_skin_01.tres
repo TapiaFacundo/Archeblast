@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://msjjuqattwbf"]
+
+[ext_resource type="Resource" uid="uid://clf2ue8u1c1y4" path="res://data/weapons/spear.tres" id="1_o02ns"]
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="1_xifk3"]
+[ext_resource type="SpriteFrames" uid="uid://biprak22jo7qf" path="res://data/characters/skins/knight_skin_01_frames.tres" id="3_udwed"]
+
+[resource]
+script = ExtResource("1_xifk3")
+skin_id = "caballero_skin_1"
+character_name = "El Rey"
+max_health = 6
+speed = 95.0
+attack_speed = 1.25
+damage = 1.25
+ranged_damage = 0.85
+initial_weapon = ExtResource("1_o02ns")
+sprite_frames = ExtResource("3_udwed")
+price = 10
+metadata/_custom_type_script = "uid://dl4a60qiydx0l"

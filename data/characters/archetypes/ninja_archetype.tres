@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CharacterArchetype" format=3 uid="uid://ba5k8e5r4t3ss"]
+
+[ext_resource type="Script" uid="uid://cu88avkk3r3hi" path="res://scripts/resources/CharacterArchetype.gd" id="1_jteqm"]
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="2_7uy20"]
+[ext_resource type="Resource" uid="uid://xvk66il25vtt" path="res://data/characters/ninja.tres" id="3_j3qg7"]
+[ext_resource type="Resource" uid="uid://2ykwg6jiiitm" path="res://data/characters/skins/ninja_skin_01.tres" id="4_xtqvt"]
+[ext_resource type="Resource" uid="uid://1hhxnfg0alev" path="res://data/characters/skins/ninja_skin_02.tres" id="5_1py7l"]
+
+[resource]
+script = ExtResource("1_jteqm")
+archetype_id = "ninja"
+archetype_name = "Ninja"
+variants = Array[ExtResource("2_7uy20")]([ExtResource("3_j3qg7"), ExtResource("4_xtqvt"), ExtResource("5_1py7l")])
+metadata/_custom_type_script = "uid://cu88avkk3r3hi"

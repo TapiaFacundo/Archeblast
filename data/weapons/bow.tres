@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dcc8h2fs4gvwj"]
+
+[ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="1_15krs"]
+[ext_resource type="Texture2D" uid="uid://lrkhsecfeeu5" path="res://assets/sprites/ui/BowIcon.png" id="1_rnhwh"]
+[ext_resource type="PackedScene" uid="uid://cld3cwierac0d" path="res://scenes/weapons/Bow.tscn" id="2_fw177"]
+
+[resource]
+script = ExtResource("1_15krs")
+weapon_id = "bow"
+weapon_name = "Arco"
+description = "Tormenta de flechas"
+scene = ExtResource("2_fw177")
+upgrade_descriptions = Array[String](["+40% daño", "+cantidad flechas", "+radio lluvia", "EVOLUCIÓN\\nLas flechas pueden explotar", "+43% daño\\n+daño explosión\\n+probabilidad explosión", "Ataca más rápido\\n+radio explosión\\n+cantidad flechas", "+50% daño\\n+cantidad flechas\\n+probabilidad explosión\\n+daño explosión"])
+icon = ExtResource("1_rnhwh")
+weapon_type = "ranged"
+price = 1350
+archetype_id = "ninja"
+metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

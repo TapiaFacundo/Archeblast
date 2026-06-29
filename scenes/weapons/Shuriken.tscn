@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bn5rpbiglorcu"]
+
+[ext_resource type="Script" uid="uid://bsd4fklcl4ybi" path="res://scripts/Shuriken.gd" id="1_a52ri"]
+[ext_resource type="Texture2D" uid="uid://dds1qn1blflmu" path="res://assets/sprites/weapons/Shuriken.png" id="1_dbw86"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a52ri"]
+radius = 9.0
+
+[node name="Shuriken" type="Area2D" unique_id=509550520]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_a52ri")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=312847754]
+texture = ExtResource("1_dbw86")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=499388315]
+shape = SubResource("CircleShape2D_a52ri")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=939800303]

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://u4m2ferchh68"]
+
+[ext_resource type="Script" uid="uid://brsjlhp3ilv5c" path="res://scripts/Hack.gd" id="1_1yckm"]
+[ext_resource type="Script" uid="uid://b4iqrg8b5wak0" path="res://scripts/AuraVisual.gd" id="1_113fj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1yckm"]
+
+[node name="Hack" type="Node2D" unique_id=1260512675]
+z_index = -1
+script = ExtResource("1_1yckm")
+
+[node name="AuraArea" type="Area2D" parent="." unique_id=1948624047]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AuraArea" unique_id=33993939]
+shape = SubResource("CircleShape2D_1yckm")
+
+[node name="AuraVisual" type="Node2D" parent="." unique_id=1158211628]
+script = ExtResource("1_113fj")
+
+[node name="Timer" type="Timer" parent="." unique_id=614335931]
+wait_time = 0.8

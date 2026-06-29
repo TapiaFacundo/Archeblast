@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AllCharacters" format=3 uid="uid://bqtk640fbrxcp"]
+
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="1_q55l8"]
+[ext_resource type="Script" uid="uid://dmyua3yutseuf" path="res://scripts/resources/AllCharacters.gd" id="2_4qklv"]
+[ext_resource type="Resource" uid="uid://msjjuqattwbf" path="res://data/characters/skins/knight_skin_01.tres" id="2_ovrv4"]
+[ext_resource type="Resource" uid="uid://c3kep1gi6xp6j" path="res://data/characters/skins/pirate_skin_01.tres" id="3_d720o"]
+[ext_resource type="Resource" uid="uid://2ykwg6jiiitm" path="res://data/characters/skins/ninja_skin_01.tres" id="4_u3kpd"]
+[ext_resource type="Resource" uid="uid://ch2xk4s8l0x7i" path="res://data/characters/skins/caveman_skin_01.tres" id="5_4sxny"]
+[ext_resource type="Resource" uid="uid://cro7dbxaqpfb4" path="res://data/characters/skins/cyborg_skin_01.tres" id="6_wy8rw"]
+[ext_resource type="Resource" uid="uid://bo5b1rr6n0opd" path="res://data/characters/skins/cyborg_skin_02.tres" id="7_v8ecg"]
+[ext_resource type="Resource" uid="uid://67r4n83kkuc" path="res://data/characters/skins/caveman_skin_02.tres" id="8_jgawo"]
+[ext_resource type="Resource" uid="uid://1hhxnfg0alev" path="res://data/characters/skins/ninja_skin_02.tres" id="9_f7tag"]
+[ext_resource type="Resource" uid="uid://tbett4n23gl" path="res://data/characters/skins/pirate_skin_02.tres" id="10_5e3m5"]
+[ext_resource type="Resource" uid="uid://bl13imsuahv3l" path="res://data/characters/skins/knight_skin_02.tres" id="11_makyk"]
+
+[resource]
+script = ExtResource("2_4qklv")
+characters = Array[ExtResource("1_q55l8")]([ExtResource("2_ovrv4"), ExtResource("3_d720o"), ExtResource("4_u3kpd"), ExtResource("5_4sxny"), ExtResource("6_wy8rw"), ExtResource("7_v8ecg"), ExtResource("8_jgawo"), ExtResource("9_f7tag"), ExtResource("10_5e3m5"), ExtResource("11_makyk")])
+metadata/_custom_type_script = "uid://dmyua3yutseuf"

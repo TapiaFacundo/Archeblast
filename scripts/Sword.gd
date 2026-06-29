@@ -18,18 +18,31 @@ var spin_duration: float = 0.5
 var spin_count: int = 1
 var sword_size: float = 1.0
 var hit_enemies: Array = []
-
+var damage_multiplier: float = 1.0
+var attack_speed: float = 1.0
+var base_wait_time: float = 0.0
 var extra_slash_count: int = 0
 var extra_slash_damage_percent: float = 0.0
 var extra_slash_size: float = 1.3
 
 func setup(p_player: Node2D) -> void:
 	player = p_player
+	base_wait_time = timer.wait_time
 	timer.timeout.connect(_on_timer_timeout)
 	hit_area.body_entered.connect(_on_hit_area_body_entered)
 	hit_area.monitoring = false
 	sprite.visible = false
 	pivot.scale = Vector2(sword_size, sword_size)
+
+func apply_damage_multiplier(mult: float) -> void:
+	damage_multiplier = mult
+
+func apply_attack_speed(speed: float) -> void:
+	attack_speed = speed
+	update_timer()
+
+func update_timer() -> void:
+	timer.wait_time = base_wait_time / attack_speed
 
 func _on_timer_timeout() -> void:
 	timer.stop()
@@ -63,7 +76,7 @@ func spawn_extra_slashes() -> void:
 	var half_w = (visible_size.x / 2.0) - margin
 	var half_h = (visible_size.y / 2.0) - margin
 	
-	var slash_damage = damage * extra_slash_damage_percent
+	var slash_damage = damage * damage_multiplier * extra_slash_damage_percent
 	var exclusion_radius = 220.0
 	var slash_separation = 120.0
 	var used_positions = []
@@ -100,13 +113,14 @@ func _on_hit_area_body_entered(body: Node2D) -> void:
 		return
 	if body.has_method("take_damage"):
 		hit_enemies.append(body)
-		body.take_damage(damage)
+		body.take_damage(damage * damage_multiplier)
 
 func upgrade() -> void:
 	current_level += 1
 	match current_level:
 		2:
-			timer.wait_time = max(timer.wait_time - 0.1, 0.3)
+			base_wait_time = max(base_wait_time - 0.1, 0.3)
+			update_timer()
 		3:
 			damage += 45
 		4:
@@ -121,7 +135,8 @@ func upgrade() -> void:
 			extra_slash_size = 1.5
 		7:
 			damage += 70.0
-			timer.wait_time = max(timer.wait_time - 0.3, 0.3)
+			base_wait_time = max(base_wait_time - 0.3, 0.3)
+			update_timer()
 			extra_slash_count = 5
 			extra_slash_damage_percent = 0.40
 		8:

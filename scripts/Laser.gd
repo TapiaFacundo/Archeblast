@@ -17,13 +17,27 @@ var damage: float = 45.0
 var is_charging: bool = false
 var fragment_count: int = 0
 var fragment_damage_percent: float = 0.0
+var damage_multiplier: float = 1.0
+var attack_speed: float = 1.0
+var base_wait_time: float = 0.0
 
 func setup(p_player: Node2D) -> void:
 	player = p_player
+	base_wait_time = timer.wait_time
 	timer.timeout.connect(_on_timer_timeout)
 	sprite.visible = false
 
-func _process(delta: float) -> void:
+func apply_damage_multiplier(mult: float) -> void:
+	damage_multiplier = mult
+
+func apply_attack_speed(speed: float) -> void:
+	attack_speed = speed
+	update_timer()
+
+func update_timer() -> void:
+	timer.wait_time = base_wait_time / attack_speed
+
+func _process(_delta: float) -> void:
 	if is_charging:
 		return
 	var target = get_nearest_enemy()
@@ -65,8 +79,9 @@ func _on_timer_timeout() -> void:
 
 func fire(direction: Vector2) -> void:
 	var projectile = LASER_PROJECTILE_SCENE.instantiate()
-	var frag_dmg = damage * fragment_damage_percent
-	projectile.setup(direction, damage, fragment_count, frag_dmg)
+	var final_damage = damage * damage_multiplier
+	var frag_dmg = final_damage * fragment_damage_percent
+	projectile.setup(direction, final_damage, fragment_count, frag_dmg)
 	get_tree().current_scene.add_child(projectile)
 	projectile.global_position = muzzle_point.global_position
 
@@ -76,7 +91,8 @@ func upgrade() -> void:
 		2:
 			damage += 30.0
 		3:
-			timer.wait_time = max(timer.wait_time - 0.1, 0.2)
+			base_wait_time = max(base_wait_time - 0.1, 0.2)
+			update_timer()
 		4:
 			damage += 25.0
 		5:
@@ -85,7 +101,8 @@ func upgrade() -> void:
 		6:
 			damage += 50.0
 		7:
-			timer.wait_time = max(timer.wait_time - 0.15, 0.2)
+			base_wait_time = max(base_wait_time - 0.15, 0.2)
+			update_timer()
 		8:
 			damage += 100.0
 			fragment_count = 7

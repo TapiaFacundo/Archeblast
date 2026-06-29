@@ -14,12 +14,19 @@ config/name="Archeblast"
 run/main_scene="uid://cbcp7igt2m0jj"
 config/features=PackedStringArray("4.6", "Mobile")
 
+[audio]
+
+buses/default_bus_layout="uid://cl0cwvc61s62i"
+
 [autoload]
 
 GameManager="*uid://cnnejh8t2u34q"
+SaveManager="*uid://b6s701w2yc270"
 AudioManager="*uid://14syijl3dys6"
 ParticleManager="*uid://brnatn1mbnhfs"
 GemManager="*uid://2gqkae8jvxw4"
+PauseScreen="*uid://bk23eweq6a8di"
+AchievementManager="*uid://bbmepr2ava71s"
 
 [display]
 

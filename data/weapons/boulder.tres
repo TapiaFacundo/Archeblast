@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ce4hqe4x1w5bg"]
+
+[ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="1_4net6"]
+[ext_resource type="Texture2D" uid="uid://bi5mc8xynmktv" path="res://assets/sprites/ui/BoulderIcon.png" id="1_r4y15"]
+[ext_resource type="PackedScene" uid="uid://od36ikwy57ag" path="res://scenes/weapons/Boulder.tscn" id="2_e2pgu"]
+
+[resource]
+script = ExtResource("1_4net6")
+weapon_id = "boulder"
+weapon_name = "Roca"
+description = "Tu propio satélite natural"
+scene = ExtResource("2_e2pgu")
+upgrade_descriptions = Array[String](["+60% daño", "+1 roca\\n+duración activa", "+velocidad giro\\n+tamaño rocas", "EVOLUCIÓN\\nAgrega una órbita exterior", "+63% daño\\n+1 roca\\n+1 roca exterior", "+velocidad giro\\n+tamaño rocas\\n+duración activa", "+54% daño\\n+duración activa\\n+tamaño rocas\\n+1 roca exterior"])
+icon = ExtResource("1_r4y15")
+price = 1750
+archetype_id = "cavernicola"
+metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

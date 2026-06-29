@@ -1,6 +1,29 @@
 [gd_scene format=3 uid="uid://cbcp7igt2m0jj"]
 
 [ext_resource type="Script" uid="uid://cal7rxb1mn0a4" path="res://scripts/MainMenu.gd" id="1_vjtqc"]
+[ext_resource type="Texture2D" uid="uid://dtp4srcbrxc1h" path="res://assets/sprites/ui/Titulo.png" id="2_6jbdy"]
+[ext_resource type="StyleBox" uid="uid://bx4dkt82i3dis" path="res://ui/green_button.tres" id="3_7vr37"]
+[ext_resource type="StyleBox" uid="uid://yt6pbejpc8jl" path="res://ui/green_button_hover.tres" id="4_kncl5"]
+[ext_resource type="StyleBox" uid="uid://mpkwv864vxyl" path="res://ui/yellow_button.tres" id="5_clp4r"]
+[ext_resource type="StyleBox" uid="uid://dnqwu6xebbled" path="res://ui/yellow_button_hover.tres" id="6_ee60a"]
+[ext_resource type="StyleBox" uid="uid://bcwke5142h38c" path="res://ui/light_blue_button.tres" id="7_kncl5"]
+[ext_resource type="StyleBox" uid="uid://dar8e8o4xsf55" path="res://ui/blue_button.tres" id="7_qjd48"]
+[ext_resource type="StyleBox" uid="uid://b5jjgophndiw4" path="res://ui/blue_button_hover.tres" id="8_ff4wq"]
+[ext_resource type="StyleBox" uid="uid://ss3f13fmxfrr" path="res://ui/red_button.tres" id="9_nqw28"]
+[ext_resource type="StyleBox" uid="uid://ftwmscykfnjx" path="res://ui/red_button_hover.tres" id="10_7uy2f"]
+[ext_resource type="PackedScene" uid="uid://baufi52si7hpy" path="res://scenes/ui/SettingsPanel.tscn" id="12_clp4r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kncl5"]
+bg_color = Color(0, 0.49019608, 0.49019608, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.47058824, 0.8627451, 0.8627451, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="MainMenu" type="Control" unique_id=1277577773]
 layout_mode = 3
@@ -24,35 +47,82 @@ offset_right = 480.0
 offset_bottom = 270.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+color = Color(0, 0, 0.19607843, 1)
 
-[node name="TitleLabel" type="Label" parent="." unique_id=801939811]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=445438146]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -50.0
-offset_top = -11.5
-offset_right = 50.0
-offset_bottom = 11.5
+offset_left = -286.0
+offset_top = -254.0
+offset_right = 286.5
+offset_bottom = -25.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "ARCHEBLAST"
-metadata/_edit_use_anchors_ = true
+texture = ExtResource("2_6jbdy")
 
-[node name="PlayButton" type="Button" parent="." unique_id=1055909057]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1067102486]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -29.0
-offset_top = 14.0
-offset_right = 29.0
-offset_bottom = 45.0
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -51.0
+offset_right = 100.0
+offset_bottom = 239.0
 grow_horizontal = 2
-grow_vertical = 0
-text = "JUGAR"
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=1055909057]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("3_7vr37")
+theme_override_styles/pressed = ExtResource("3_7vr37")
+theme_override_styles/hover = ExtResource("4_kncl5")
+text = "Jugar"
+
+[node name="ShopButton" type="Button" parent="VBoxContainer" unique_id=1977588995]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("5_clp4r")
+theme_override_styles/pressed = ExtResource("5_clp4r")
+theme_override_styles/hover = ExtResource("6_ee60a")
+text = "Tienda"
+
+[node name="AchievementsButton" type="Button" parent="VBoxContainer" unique_id=1504417219]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("7_kncl5")
+theme_override_styles/pressed = ExtResource("7_kncl5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kncl5")
+text = "Logros"
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer" unique_id=46555395]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("7_qjd48")
+theme_override_styles/pressed = ExtResource("7_qjd48")
+theme_override_styles/hover = ExtResource("8_ff4wq")
+text = "Ajustes"
+
+[node name="ExitButton" type="Button" parent="VBoxContainer" unique_id=896722008]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = ExtResource("9_nqw28")
+theme_override_styles/pressed = ExtResource("9_nqw28")
+theme_override_styles/hover = ExtResource("10_7uy2f")
+text = "Salir"
+
+[node name="SettingsPanel" parent="." unique_id=1827854874 instance=ExtResource("12_clp4r")]
+visible = false

@@ -10,5 +10,5 @@
 
 [resource]
 script = ExtResource("2_3cll6")
-characters = Array[ExtResource("1_vf45o")]([ExtResource("2_kpj7x"), ExtResource("3_qgb6h"), ExtResource("4_21xop"), ExtResource("5_h1fol"), ExtResource("6_o3bg2")])
+characters = Array[ExtResource("1_vf45o")]([ExtResource("5_h1fol"), ExtResource("2_kpj7x"), ExtResource("4_21xop"), ExtResource("6_o3bg2"), ExtResource("3_qgb6h")])
 metadata/_custom_type_script = "uid://dmyua3yutseuf"

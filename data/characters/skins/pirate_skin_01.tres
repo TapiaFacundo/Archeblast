@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://c3kep1gi6xp6j"]
+
+[ext_resource type="Resource" uid="uid://bpd8myr56m6ii" path="res://data/weapons/bomb.tres" id="1_7c3wr"]
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="1_nhhg4"]
+[ext_resource type="SpriteFrames" uid="uid://bm5vqkuaobxt6" path="res://data/characters/skins/pirate_skin_01_frames.tres" id="3_elaly"]
+
+[resource]
+script = ExtResource("1_nhhg4")
+skin_id = "pirata_skin_1"
+character_name = "Comandante"
+speed = 125.0
+attack_speed = 1.1
+damage = 1.1
+initial_weapon = ExtResource("1_7c3wr")
+sprite_frames = ExtResource("3_elaly")
+price = 10
+metadata/_custom_type_script = "uid://dl4a60qiydx0l"

@@ -1,0 +1,51 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://donbd4qvg5joc"]
+
+[ext_resource type="Texture2D" uid="uid://c56l0l0j1ctj3" path="res://assets/sprites/player/NinjaSkin02.png" id="1_ijrde"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5qpe"]
+atlas = ExtResource("1_ijrde")
+region = Rect2(0, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqnnu"]
+atlas = ExtResource("1_ijrde")
+region = Rect2(0, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvdsv"]
+atlas = ExtResource("1_ijrde")
+region = Rect2(32, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwivu"]
+atlas = ExtResource("1_ijrde")
+region = Rect2(64, 0, 32, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbnb3"]
+atlas = ExtResource("1_ijrde")
+region = Rect2(96, 0, 32, 38)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w5qpe")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqnnu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvdsv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwivu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbnb3")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 16.0
+}]

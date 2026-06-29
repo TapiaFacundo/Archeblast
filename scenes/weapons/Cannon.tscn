@@ -47,7 +47,7 @@ scale = Vector2(1.5, 1.5)
 script = ExtResource("1_m3ta0")
 
 [node name="Timer" type="Timer" parent="." unique_id=22939642]
-wait_time = 2.6999999999999997
+wait_time = 2.6
 autostart = true
 
 [node name="CannonPivot" type="Node2D" parent="." unique_id=1095339666]

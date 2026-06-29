@@ -13,4 +13,6 @@ speed = 60.0
 texture = ExtResource("2_5pd8p")
 xp_gem_data = ExtResource("4_s8psq")
 shoot_texture = ExtResource("2_s8psq")
+body_width = 15.0
+body_height = 25.0
 metadata/_custom_type_script = "uid://gjs5k3vg71h7"

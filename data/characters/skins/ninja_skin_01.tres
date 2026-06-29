@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://2ykwg6jiiitm"]
+
+[ext_resource type="Resource" uid="uid://rjk033xie0rr" path="res://data/weapons/shuriken.tres" id="1_h6fbx"]
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="1_ykq5k"]
+[ext_resource type="SpriteFrames" uid="uid://d06ypnoa5vw1a" path="res://data/characters/skins/ninja_skin_01_frames.tres" id="3_6skg0"]
+
+[resource]
+script = ExtResource("1_ykq5k")
+skin_id = "ninja_skin_1"
+character_name = "Jounin"
+speed = 125.0
+damage = 1.2
+initial_weapon = ExtResource("1_h6fbx")
+sprite_frames = ExtResource("3_6skg0")
+price = 15
+metadata/_custom_type_script = "uid://dl4a60qiydx0l"

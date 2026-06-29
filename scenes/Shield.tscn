@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cowmttvw1rj7k"]
+
+[ext_resource type="Script" uid="uid://d1ci13hl7yc5i" path="res://scripts/Shield.gd" id="1_0w85e"]
+[ext_resource type="Texture2D" uid="uid://c08orxl4k8wy0" path="res://assets/sprites/ui/escudo.png" id="2_1m7qv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sd8ib"]
+
+[node name="Shield" type="Area2D" unique_id=1697181540]
+script = ExtResource("1_0w85e")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2138721959]
+texture = ExtResource("2_1m7qv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=642432697]
+shape = SubResource("CircleShape2D_sd8ib")

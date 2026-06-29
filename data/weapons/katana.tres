@@ -6,9 +6,12 @@
 
 [resource]
 script = ExtResource("1_lrbtv")
+weapon_id = "katana"
 weapon_name = "Katana"
-description = "Te corta antes de que te des cuenta"
+description = "Desenvaina esa vaina"
 scene = ExtResource("1_ru66y")
-upgrade_descriptions = Array[String](["+ velocidad ataque", "+1 objetivo", "+60 daño", "EVOLUCIÓN", "+2 cortes ", "+ velocidad ataque", "+3 objetivo"])
+upgrade_descriptions = Array[String](["Ataca más rápido", "+cantidad objetivos", "+80% daño", "EVOLUCIÓN\\nProbabilidad de matar al instante", "+cantidad cortes\\n+radio ataque\\n+cantidad objetivos", "Ataca más rápido\\n+probabilidad instakill\\n+56% daño", "+cantidad objetivos\\n+cantidad cortes\\n+probabilidad instakill"])
 icon = ExtResource("1_ofvw6")
+is_starter = true
+archetype_id = "ninja"
 metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

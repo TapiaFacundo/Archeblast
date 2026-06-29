@@ -1,0 +1,51 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bvr75m2qfqqgf"]
+
+[ext_resource type="Texture2D" uid="uid://df5rpk8n7qlsj" path="res://assets/sprites/player/CyborgSkin01.png" id="1_fiifx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvgxd"]
+atlas = ExtResource("1_fiifx")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6j77r"]
+atlas = ExtResource("1_fiifx")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xr6hi"]
+atlas = ExtResource("1_fiifx")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rm2pr"]
+atlas = ExtResource("1_fiifx")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lm4db"]
+atlas = ExtResource("1_fiifx")
+region = Rect2(96, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvgxd")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6j77r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xr6hi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rm2pr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lm4db")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dgyokrxrijli3"]
+
+[ext_resource type="Script" uid="uid://bwmp6crdrcuh8" path="res://scripts/MagicRay.gd" id="1_4smel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qiiik"]
+size = Vector2(20, 6)
+
+[node name="MagicRay" type="Node2D" unique_id=367207469]
+script = ExtResource("1_4smel")
+
+[node name="RayArea" type="Area2D" parent="." unique_id=862893737]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RayArea" unique_id=731767680]
+shape = SubResource("RectangleShape2D_qiiik")
+
+[node name="Timer" type="Timer" parent="." unique_id=26917864]
+wait_time = 0.1

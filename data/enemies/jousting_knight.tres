@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://gjs5k3vg71h7" path="res://scripts/resources/EnemyData.gd" id="1_3kgnj"]
 [ext_resource type="Texture2D" uid="uid://bchao8mwu0jto" path="res://assets/sprites/enemies/CaballeroJustaCarga.png" id="2_b2xcv"]
 [ext_resource type="Texture2D" uid="uid://d1saa507qyxuv" path="res://assets/sprites/enemies/CaballeroJusta.png" id="3_tysk7"]
-[ext_resource type="Resource" uid="uid://b3ji2oyhhfgkx" path="res://data/xp_gems/gem_red.tres" id="4_xah41"]
+[ext_resource type="Resource" uid="uid://b3ji2oyhhfgkx" path="res://data/xp_gems/gem_purple.tres" id="4_xah41"]
 
 [resource]
 script = ExtResource("1_3kgnj")
@@ -14,6 +14,6 @@ texture = ExtResource("3_tysk7")
 xp_gem_data = ExtResource("4_xah41")
 shoot_texture = ExtResource("2_b2xcv")
 knockback_resistance = 0.4
-damage_radius = 10.0
-damage_height = 30.0
+body_width = 45.0
+body_height = 50.0
 metadata/_custom_type_script = "uid://gjs5k3vg71h7"

@@ -6,9 +6,13 @@
 
 [resource]
 script = ExtResource("1_imijj")
+weapon_id = "laser"
 weapon_name = "Láser"
-description = "Piu piu piu"
+description = "*Laser SFX*"
 scene = ExtResource("1_5it7j")
-upgrade_descriptions = Array[String](["+25 daño", "+ velocidad ataque", "+25 daño", "EVOLUCIÓN", "+50 daño", "+ velocidad ataque", "+100 daño"])
+upgrade_descriptions = Array[String](["+67% daño", "Ataca más rápido", "+33% daño", "EVOLUCIÓN\\nSe fragmenta al impactar", "+50% daño", "Ataca más rápido", "+67% daño\\n+cantidad fragmentos\\n+daño fragmentos"])
 icon = ExtResource("1_ddmgl")
+weapon_type = "ranged"
+is_starter = true
+archetype_id = "cyborg"
 metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

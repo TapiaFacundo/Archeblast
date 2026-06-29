@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c667crg1g60cc"]
+
+[ext_resource type="Script" uid="uid://bqqstk83hciuu" path="res://scripts/ParrotLauncher.gd" id="1_7lkme"]
+
+[node name="ParrotLauncher" type="Node2D" unique_id=1591606045]
+script = ExtResource("1_7lkme")
+
+[node name="Timer" type="Timer" parent="." unique_id=2014789547]
+wait_time = 4.0

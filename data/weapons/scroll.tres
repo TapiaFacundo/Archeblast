@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dt3ec8xqja0st"]
+
+[ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="1_7l5se"]
+[ext_resource type="Texture2D" uid="uid://dvbmpcd3lgdkj" path="res://assets/sprites/ui/ScrollIcon.png" id="1_55geo"]
+[ext_resource type="PackedScene" uid="uid://bso16jernkmcy" path="res://scenes/weapons/Scroll.tscn" id="2_7tsbh"]
+
+[resource]
+script = ExtResource("1_7l5se")
+weapon_id = "scroll"
+weapon_name = "Pergamino"
+description = "Un rayo de magia mágico"
+scene = ExtResource("2_7tsbh")
+upgrade_descriptions = Array[String](["+100% daño", "Ataca más rápido", "Ataca más rápido", "EVOLUCIÓN\\nLos rayos giran en círculo", "+150% daño\\n+duración rayos", "+cantidad rayos\\nAtaca más rápido", "+100% daño\\n+cantidad rayos\\n+duración rayos"])
+icon = ExtResource("1_55geo")
+weapon_type = "ranged"
+price = 750
+archetype_id = "caballero"
+metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

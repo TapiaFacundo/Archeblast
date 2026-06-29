@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://bk23eweq6a8di"]
+
+[ext_resource type="Script" uid="uid://baql8xte41qia" path="res://scripts/PauseScreen.gd" id="1_n2a32"]
+[ext_resource type="StyleBox" uid="uid://bx4dkt82i3dis" path="res://ui/green_button.tres" id="2_hjvp3"]
+[ext_resource type="StyleBox" uid="uid://yt6pbejpc8jl" path="res://ui/green_button_hover.tres" id="3_pen3q"]
+[ext_resource type="StyleBox" uid="uid://dar8e8o4xsf55" path="res://ui/blue_button.tres" id="4_bmajs"]
+[ext_resource type="StyleBox" uid="uid://b5jjgophndiw4" path="res://ui/blue_button_hover.tres" id="5_qyj2v"]
+[ext_resource type="StyleBox" uid="uid://ss3f13fmxfrr" path="res://ui/red_button.tres" id="6_e8u5u"]
+[ext_resource type="StyleBox" uid="uid://ftwmscykfnjx" path="res://ui/red_button_hover.tres" id="7_yc3hn"]
+
+[node name="PauseScreen" type="CanvasLayer" unique_id=2023298392]
+script = ExtResource("1_n2a32")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1260643086]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.19607843, 0.19607843, 0.19607843, 0.54901963)
+
+[node name="Panel" type="Panel" parent="." unique_id=310410799]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=2004648473]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.5
+offset_top = -79.0
+offset_right = 73.5
+offset_bottom = 79.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="ResumeButton" type="Button" parent="Panel/VBoxContainer" unique_id=666832415]
+process_mode = 3
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("2_hjvp3")
+theme_override_styles/pressed = ExtResource("2_hjvp3")
+theme_override_styles/hover = ExtResource("3_pen3q")
+text = "Reanudar"
+
+[node name="SettingsButton" type="Button" parent="Panel/VBoxContainer" unique_id=2138927387]
+process_mode = 3
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("4_bmajs")
+theme_override_styles/pressed = ExtResource("4_bmajs")
+theme_override_styles/hover = ExtResource("5_qyj2v")
+text = "Ajustes"
+
+[node name="MenuButton" type="Button" parent="Panel/VBoxContainer" unique_id=1128758203]
+process_mode = 3
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("6_e8u5u")
+theme_override_styles/pressed = ExtResource("6_e8u5u")
+theme_override_styles/hover = ExtResource("7_yc3hn")
+text = "Volver al menú"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://bl13imsuahv3l"]
+
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="1_krjob"]
+[ext_resource type="Resource" uid="uid://dt3ec8xqja0st" path="res://data/weapons/scroll.tres" id="1_lkokd"]
+[ext_resource type="SpriteFrames" uid="uid://cxyv1misc5yax" path="res://data/characters/skins/knight_skin_02_frames.tres" id="3_q8ftv"]
+
+[resource]
+script = ExtResource("1_krjob")
+skin_id = "caballero_skin_2"
+character_name = "Caballero Sacro"
+max_health = 8
+speed = 110.0
+damage = 1.3
+initial_weapon = ExtResource("1_lkokd")
+sprite_frames = ExtResource("3_q8ftv")
+price = 75
+metadata/_custom_type_script = "uid://dl4a60qiydx0l"

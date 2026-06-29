@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://djweawfkfye4c"]
+
+[ext_resource type="Texture2D" uid="uid://ud16l4a60up8" path="res://assets/sprites/weapons/Lanza.png" id="1_ayolc"]
+[ext_resource type="Script" uid="uid://8jffi7m262a5" path="res://scripts/Spear.gd" id="1_f1el3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f1el3"]
+size = Vector2(72.5, 30)
+
+[node name="Spear" type="Node2D" unique_id=1077797878]
+script = ExtResource("1_f1el3")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=521496295]
+
+[node name="Sprite2D" type="Sprite2D" parent="Pivot" unique_id=2121431458]
+position = Vector2(-15, 0)
+texture = ExtResource("1_ayolc")
+
+[node name="HitArea" type="Area2D" parent="Pivot" unique_id=496809589]
+position = Vector2(-15, 0)
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HitArea" unique_id=724395205]
+position = Vector2(35.75, 0)
+shape = SubResource("RectangleShape2D_f1el3")
+
+[node name="Timer" type="Timer" parent="." unique_id=1720267984]
+wait_time = 1.5999999999999999
+autostart = true

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://1hhxnfg0alev"]
+
+[ext_resource type="Resource" uid="uid://dcc8h2fs4gvwj" path="res://data/weapons/bow.tres" id="1_chisr"]
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="1_vgqcj"]
+[ext_resource type="SpriteFrames" uid="uid://donbd4qvg5joc" path="res://data/characters/skins/ninja_skin_02_frames.tres" id="3_ragx0"]
+
+[resource]
+script = ExtResource("1_vgqcj")
+skin_id = "ninja_skin_2"
+character_name = "Kaminari"
+max_health = 2
+speed = 180.0
+attack_speed = 1.4
+damage = 1.1
+initial_weapon = ExtResource("1_chisr")
+sprite_frames = ExtResource("3_ragx0")
+price = 50
+metadata/_custom_type_script = "uid://dl4a60qiydx0l"

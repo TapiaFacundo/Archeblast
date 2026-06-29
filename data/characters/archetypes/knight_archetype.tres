@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CharacterArchetype" format=3 uid="uid://bcqxud7yl14bx"]
+
+[ext_resource type="Script" uid="uid://cu88avkk3r3hi" path="res://scripts/resources/CharacterArchetype.gd" id="1_8m87r"]
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="2_ih5l3"]
+[ext_resource type="Resource" uid="uid://n7eo7lhgcqnf" path="res://data/characters/knight.tres" id="3_3wbbs"]
+[ext_resource type="Resource" uid="uid://msjjuqattwbf" path="res://data/characters/skins/knight_skin_01.tres" id="4_w5kb1"]
+[ext_resource type="Resource" uid="uid://bl13imsuahv3l" path="res://data/characters/skins/knight_skin_02.tres" id="5_pwmjv"]
+
+[resource]
+script = ExtResource("1_8m87r")
+archetype_id = "caballero"
+archetype_name = "Caballero"
+variants = Array[ExtResource("2_ih5l3")]([ExtResource("3_3wbbs"), ExtResource("4_w5kb1"), ExtResource("5_pwmjv")])
+metadata/_custom_type_script = "uid://cu88avkk3r3hi"

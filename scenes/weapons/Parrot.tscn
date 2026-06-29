@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://2kl0rwjtrs6r"]
+
+[ext_resource type="Texture2D" uid="uid://1yqotqs4gaeq" path="res://assets/sprites/weapons/Loro.png" id="1_4ndak"]
+[ext_resource type="Script" uid="uid://6hc7o71ytxw6" path="res://scripts/Parrot.gd" id="1_e58gn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e58gn"]
+atlas = ExtResource("1_4ndak")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lkccb"]
+atlas = ExtResource("1_4ndak")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s2syt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e58gn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lkccb")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e58gn"]
+size = Vector2(26, 13)
+
+[node name="Parrot" type="Area2D" unique_id=2117350188]
+scale = Vector2(1.3, 1.3)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_e58gn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=835865934]
+sprite_frames = SubResource("SpriteFrames_s2syt")
+animation = &"fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=71271624]
+position = Vector2(1, -1.5)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_e58gn")

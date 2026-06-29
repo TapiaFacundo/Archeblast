@@ -12,7 +12,6 @@ extends CharacterBody2D
 @export var character_data: CharacterData
 
 const PLAYER_DEATH_PARTICLES = preload("res://scenes/effects/PlayerDeathParticles.tscn")
-
 const LEVEL_UP_SOUND = preload("res://assets/audio/sfx/Level up.mp3")
 const GAME_OVER_SOUND = preload("res://assets/audio/sfx/GameOver.mp3")
 const DAMAGE_SOUNDS = [
@@ -20,6 +19,7 @@ const DAMAGE_SOUNDS = [
 	preload("res://assets/audio/sfx/Damage2.ogg"),
 	preload("res://assets/audio/sfx/Damage3.ogg")
 ]
+const SHIELD_DURATION: float = 10.0
 
 var last_direction: Vector2 = Vector2.RIGHT
 
@@ -74,6 +74,7 @@ func _on_died() -> void:
 	$WeaponManager.visible = false
 	$Hitbox/CollisionShape2D.set_deferred("disabled", true)
 	virtual_joystick.reset()
+	AudioManager.stop_playlist()
 	AudioManager.play_sfx(GAME_OVER_SOUND, -5.0)
 	
 	var tween = create_tween()
@@ -94,10 +95,10 @@ func _on_health_changed(current_health: int) -> void:
 	hud.update_hearts(current_health, character_data.max_health)
 
 func _on_xp_changed(current_xp: int, xp_needed: int) -> void:
-	hud.update_xp(current_xp, xp_needed)
+	hud.update_xp(current_xp, xp_needed, level_component.current_level)
 
 func _on_level_up(new_level: int) -> void:
-	hud.update_xp(0, level_component.get_xp_needed())
+	hud.update_xp(0, level_component.get_xp_needed(), new_level)
 	AudioManager.play_sfx(LEVEL_UP_SOUND, -8.0)
 
 func camera_shake(intensity: float, duration: float) -> void:
@@ -126,6 +127,7 @@ func _on_show_level_up_screen(options: Array) -> void:
 	if not has_valid_option:
 		return
 	
+	hud.get_node("PauseButton").disabled = true
 	virtual_joystick.reset()
 	level_up_screen.show_options(options)
 
@@ -138,9 +140,13 @@ func _on_option_selected(data: Dictionary) -> void:
 		level_component.register_weapon(weapon_manager.get_child(weapon_manager.get_child_count() - 1))
 	elif data.type == "upgrade_weapon":
 		data.weapon_instance.upgrade()
+		check_weapon_achievements(data.weapon_instance)
 	elif data.type == "heal":
 		health_component.heal(1)
+	elif data.type == "artefactos":
+		SaveManager.add_artefactos(25)
 	health_component.start_silent_invincibility(1.0)
+	hud.get_node("PauseButton").disabled = false
 
 func _on_damaged() -> void:
 	var random_sound = DAMAGE_SOUNDS[randi() % DAMAGE_SOUNDS.size()]
@@ -154,3 +160,19 @@ func _on_damaged() -> void:
 		await get_tree().create_timer(blink_duration).timeout
 		animated_sprite.modulate.a = 1.0
 		await get_tree().create_timer(blink_duration).timeout
+
+func check_weapon_achievements(weapon_instance) -> void:
+	var weapon_id = weapon_instance.weapon_data.weapon_id
+	var level = weapon_instance.current_level
+	
+	if level >= 5:
+		AchievementManager.unlock_achievement("evolve_" + weapon_id)
+	if level >= 8:
+		AchievementManager.unlock_achievement("max_" + weapon_id)
+
+func activate_shield() -> void:
+	$ShieldBubble.health_component = health_component
+	$ShieldBubble.show_bubble(SHIELD_DURATION)
+
+func show_shield_bubble(duration: float) -> void:
+	$ShieldBubble.show_bubble(duration)

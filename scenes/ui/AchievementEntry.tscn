@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://wvdbvefyvo55"]
+
+[ext_resource type="Script" uid="uid://bs052ahndjj3p" path="res://scripts/AchievementEntry.gd" id="1_ul88v"]
+[ext_resource type="Texture2D" uid="uid://q60dtbwfsapo" path="res://assets/sprites/Crono-Cristal.png" id="2_v3lbe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v3lbe"]
+content_margin_left = 15.0
+content_margin_right = 15.0
+bg_color = Color(0.30980393, 0.34117648, 0.5372549, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.59607846, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="AchievementEntry" type="PanelContainer" unique_id=1299741183]
+theme_override_styles/panel = SubResource("StyleBoxFlat_v3lbe")
+script = ExtResource("1_ul88v")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=158045386]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="HBoxContainer" unique_id=559672050]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="Control" type="Control" parent="HBoxContainer" unique_id=1992205586]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RewardLabel" type="Label" parent="HBoxContainer" unique_id=1008653957]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+
+[node name="CristalIcon" type="TextureRect" parent="HBoxContainer" unique_id=1104423092]
+layout_mode = 2
+texture = ExtResource("2_v3lbe")
+stretch_mode = 3

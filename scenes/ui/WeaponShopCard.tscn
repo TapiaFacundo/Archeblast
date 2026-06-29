@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dqmjwhummujxo"]
+
+[ext_resource type="Script" uid="uid://7m1nxpm67kvv" path="res://scripts/WeaponShopCard.gd" id="1_wdtiy"]
+[ext_resource type="FontFile" uid="uid://c8quvoiqmww42" path="res://assets/fonts/SF Pixelate Bold.ttf" id="2_nprmb"]
+[ext_resource type="StyleBox" uid="uid://bx4dkt82i3dis" path="res://ui/green_button.tres" id="2_wdtiy"]
+[ext_resource type="StyleBox" uid="uid://yt6pbejpc8jl" path="res://ui/green_button_hover.tres" id="3_nprmb"]
+[ext_resource type="Texture2D" uid="uid://jjkokjnf3mnl" path="res://assets/sprites/ui/ArtefactosIcon.png" id="3_oibob"]
+[ext_resource type="StyleBox" uid="uid://boj5itka3rph1" path="res://ui/green_button_disabled.tres" id="4_wdtiy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m34lf"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.30980393, 0.34117648, 0.5372549, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.59607846, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="WeaponShopCard" type="PanelContainer" unique_id=1272860274]
+custom_minimum_size = Vector2(200, 0)
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_m34lf")
+script = ExtResource("1_wdtiy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=900603527]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="WeaponIcon" type="TextureRect" parent="VBoxContainer" unique_id=1285295472]
+layout_mode = 2
+stretch_mode = 3
+
+[node name="WeaponName" type="Label" parent="VBoxContainer" unique_id=1188218486]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nprmb")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="WeaponType" type="Label" parent="VBoxContainer" unique_id=708059890]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=435463046]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BuyButton" type="Button" parent="VBoxContainer" unique_id=353690370]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = ExtResource("2_wdtiy")
+theme_override_styles/pressed = ExtResource("2_wdtiy")
+theme_override_styles/hover = ExtResource("3_nprmb")
+theme_override_styles/disabled = ExtResource("4_wdtiy")
+text = "COMPRAR"
+icon_alignment = 1
+
+[node name="PriceContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1438404610]
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="ArtefactoIcon" type="TextureRect" parent="VBoxContainer/PriceContainer" unique_id=1229073953]
+layout_mode = 2
+texture = ExtResource("3_oibob")
+
+[node name="PriceLabel" type="Label" parent="VBoxContainer/PriceContainer" unique_id=1704579312]
+layout_mode = 2
+horizontal_alignment = 1

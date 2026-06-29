@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CharacterArchetype" format=3 uid="uid://cxke1beyg564d"]
+
+[ext_resource type="Script" uid="uid://cu88avkk3r3hi" path="res://scripts/resources/CharacterArchetype.gd" id="1_sl2oa"]
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="2_04s0t"]
+[ext_resource type="Resource" uid="uid://bp2imqj8tk2aq" path="res://data/characters/caveman.tres" id="3_a3m2o"]
+[ext_resource type="Resource" uid="uid://ch2xk4s8l0x7i" path="res://data/characters/skins/caveman_skin_01.tres" id="4_wj2cl"]
+[ext_resource type="Resource" uid="uid://67r4n83kkuc" path="res://data/characters/skins/caveman_skin_02.tres" id="5_rk6ry"]
+
+[resource]
+script = ExtResource("1_sl2oa")
+archetype_id = "cavernicola"
+archetype_name = "Cavernícola"
+variants = Array[ExtResource("2_04s0t")]([ExtResource("3_a3m2o"), ExtResource("4_wj2cl"), ExtResource("5_rk6ry")])
+metadata/_custom_type_script = "uid://cu88avkk3r3hi"

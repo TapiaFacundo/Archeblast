@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://c6d3auin1fxcn"]
+
+[ext_resource type="Script" uid="uid://gjs5k3vg71h7" path="res://scripts/resources/EnemyData.gd" id="1_2tkpo"]
+[ext_resource type="Texture2D" uid="uid://hacqwb06i1ff" path="res://assets/sprites/enemies/Rata.png" id="2_oco47"]
+[ext_resource type="Resource" uid="uid://bv183xl40v4c8" path="res://data/xp_gems/gem_yellow.tres" id="3_oco47"]
+
+[resource]
+script = ExtResource("1_2tkpo")
+enemy_name = "Rata"
+max_health = 1.0
+speed = 80.0
+texture = ExtResource("2_oco47")
+xp_gem_data = ExtResource("3_oco47")
+body_width = 25.0
+body_height = 11.0
+spawn_group_size = 5
+metadata/_custom_type_script = "uid://gjs5k3vg71h7"

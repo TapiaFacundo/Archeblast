@@ -12,5 +12,6 @@ speed = 160.0
 texture = ExtResource("2_oy31y")
 xp_gem_data = ExtResource("3_nh7m4")
 animation_speed = 1.2
-damage_height = 20.0
+body_width = 28.0
+body_height = 24.0
 metadata/_custom_type_script = "uid://gjs5k3vg71h7"

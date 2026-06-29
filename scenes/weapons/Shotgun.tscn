@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ddobnv8s4c3kq"]
+
+[ext_resource type="Script" uid="uid://bwkmt6orw0vvq" path="res://scripts/Shotgun.gd" id="1_m3xlh"]
+[ext_resource type="Texture2D" uid="uid://baragc8k7iwuq" path="res://assets/sprites/weapons/Escopeta.png" id="2_43wd3"]
+
+[node name="Shotgun" type="Node2D" unique_id=34868749]
+script = ExtResource("1_m3xlh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=250112647]
+position = Vector2(34, 0)
+texture = ExtResource("2_43wd3")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1080418841]
+position = Vector2(57, -2)
+
+[node name="Timer" type="Timer" parent="." unique_id=1471092468]
+wait_time = 1.7999999999999998
+
+[node name="FrenzyCooldown" type="Timer" parent="." unique_id=1873112335]
+one_shot = true
+
+[node name="FrenzyDuration" type="Timer" parent="." unique_id=825486462]
+one_shot = true

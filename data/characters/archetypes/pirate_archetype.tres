@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CharacterArchetype" format=3 uid="uid://d3idnwemamtku"]
+
+[ext_resource type="Script" uid="uid://cu88avkk3r3hi" path="res://scripts/resources/CharacterArchetype.gd" id="1_ndocs"]
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="2_7ehuw"]
+[ext_resource type="Resource" uid="uid://bew5g6g38qpno" path="res://data/characters/pirate.tres" id="3_7yqm2"]
+[ext_resource type="Resource" uid="uid://c3kep1gi6xp6j" path="res://data/characters/skins/pirate_skin_01.tres" id="4_v6dph"]
+[ext_resource type="Resource" uid="uid://tbett4n23gl" path="res://data/characters/skins/pirate_skin_02.tres" id="5_dpjcx"]
+
+[resource]
+script = ExtResource("1_ndocs")
+archetype_id = "pirata"
+archetype_name = "Pirata"
+variants = Array[ExtResource("2_7ehuw")]([ExtResource("3_7yqm2"), ExtResource("4_v6dph"), ExtResource("5_dpjcx")])
+metadata/_custom_type_script = "uid://cu88avkk3r3hi"

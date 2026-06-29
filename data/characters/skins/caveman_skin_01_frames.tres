@@ -1,0 +1,51 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cs3cnex1mhq1q"]
+
+[ext_resource type="Texture2D" uid="uid://jov6auhylrg7" path="res://assets/sprites/player/CavernicolaSkin01.png" id="1_6nvac"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5ith"]
+atlas = ExtResource("1_6nvac")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sly4i"]
+atlas = ExtResource("1_6nvac")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2y54x"]
+atlas = ExtResource("1_6nvac")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4260"]
+atlas = ExtResource("1_6nvac")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8fuw"]
+atlas = ExtResource("1_6nvac")
+region = Rect2(96, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l5ith")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sly4i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2y54x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n4260")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8fuw")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]

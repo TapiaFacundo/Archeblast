@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ntcei2eso7k4" path="res://scripts/BasicEnemy.gd" id="1_i3qac"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_he4gj"]
-radius = 8.0
-height = 28.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3qac"]
 
 [sub_resource type="Animation" id="Animation_l5rpg"]
 length = 0.001
@@ -44,9 +42,7 @@ _data = {
 &"walk": SubResource("Animation_6cy80")
 }
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i3qac"]
-radius = 8.0
-height = 28.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_he4gj"]
 
 [node name="BasicEnemy" type="CharacterBody2D" unique_id=1359255779]
 collision_layer = 2
@@ -56,7 +52,7 @@ script = ExtResource("1_i3qac")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=650523619]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=929222279]
-shape = SubResource("CapsuleShape2D_he4gj")
+shape = SubResource("RectangleShape2D_i3qac")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1151197647]
 libraries/ = SubResource("AnimationLibrary_gmv5o")
@@ -66,4 +62,4 @@ collision_layer = 8
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=1308022865]
-shape = SubResource("CapsuleShape2D_i3qac")
+shape = SubResource("RectangleShape2D_he4gj")

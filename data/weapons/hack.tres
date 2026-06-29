@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://bvlke4qdyjp4"]
+
+[ext_resource type="Texture2D" uid="uid://c4apuerhktnei" path="res://assets/sprites/ui/HackIcon.png" id="1_0xhl5"]
+[ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="1_bs3wo"]
+[ext_resource type="PackedScene" uid="uid://u4m2ferchh68" path="res://scenes/weapons/Hack.tscn" id="2_lf0lr"]
+
+[resource]
+script = ExtResource("1_bs3wo")
+weapon_id = "hack"
+weapon_name = "Hackeo"
+description = "Sabemos tu IP "
+scene = ExtResource("2_lf0lr")
+upgrade_descriptions = Array[String](["+50% daño", "+radio aura", "+67% daño", "EVOLUCIÓN\\nSe fortalece al matar enemigos", "+radio aura\\nEl radio crece al matar", "Gana más daño al matar", "+60% daño\\n+radio aura\\nSe fortalece más rápido"])
+icon = ExtResource("1_0xhl5")
+price = 550
+archetype_id = "cyborg"
+metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

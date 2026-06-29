@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://xk6v8scldh64"]
+
+[ext_resource type="Script" uid="uid://c2yi1ut7ivwb6" path="res://scripts/resources/WeaponData.gd" id="1_5pefw"]
+[ext_resource type="Texture2D" uid="uid://crvfis358a32m" path="res://assets/sprites/ui/TorchIcon.png" id="1_f6ti0"]
+[ext_resource type="PackedScene" uid="uid://d2rgfxtnk8vdg" path="res://scenes/weapons/Torch.tscn" id="2_3vjcf"]
+
+[resource]
+script = ExtResource("1_5pefw")
+weapon_id = "torch"
+weapon_name = "Antorcha"
+description = "Fuego quemar malos"
+scene = ExtResource("2_3vjcf")
+upgrade_descriptions = Array[String](["Ataca más rápido", "+80% daño\\n+daño fuego", "+ángulo barrido\\n+cantidad fuego", "EVOLUCIÓN\\nPrende fuego a los enemigos", "+duración fuego\\n+cantidad fuego", "Ataca más rápido\\nFuego daña más seguido\\n+tamaño fuego", "+89% daño\\n+daño fuego\\n+duración fuego"])
+icon = ExtResource("1_f6ti0")
+price = 400
+archetype_id = "cavernicola"
+metadata/_custom_type_script = "uid://c2yi1ut7ivwb6"

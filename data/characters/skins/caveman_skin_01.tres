@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://ch2xk4s8l0x7i"]
+
+[ext_resource type="Resource" uid="uid://xk6v8scldh64" path="res://data/weapons/torch.tres" id="1_j85c4"]
+[ext_resource type="Script" uid="uid://dl4a60qiydx0l" path="res://scripts/resources/CharacterData.gd" id="1_kyhd4"]
+[ext_resource type="SpriteFrames" uid="uid://cs3cnex1mhq1q" path="res://data/characters/skins/caveman_skin_01_frames.tres" id="3_tykgn"]
+
+[resource]
+script = ExtResource("1_kyhd4")
+skin_id = "cavernicola_skin_1"
+character_name = "Homosapiens"
+max_health = 5
+speed = 110.0
+melee_damage = 1.5
+ranged_damage = 0.5
+initial_weapon = ExtResource("1_j85c4")
+sprite_frames = ExtResource("3_tykgn")
+price = 15
+metadata/_custom_type_script = "uid://dl4a60qiydx0l"
